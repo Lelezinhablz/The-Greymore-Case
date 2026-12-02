@@ -1390,7 +1390,8 @@ idle_state = NodePath("../Idle")
 player = NodePath("../..")
 anim_player = NodePath("../../model/AnimationPlayer")
 default_blend_time = 0.3
-walk_speed = 2.0
+walk_speed = 4.0
+run_speed = 8.0
 metadata/_custom_type_script = "uid://c5sqmomp8vshr"
 
 [node name="QuickTurn" type="Node" parent="StateMachine" unique_id=931912485 node_paths=PackedStringArray("player", "idle_state", "anim_player")]

@@ -2,8 +2,11 @@
 
 [ext_resource type="Script" uid="uid://cp58vskij0lv0" path="res://scripts/puzzle/puzzle_board_ui.gd" id="1_oy71i"]
 [ext_resource type="FontFile" uid="uid://b1iaxwr4mkwa3" path="res://assets/Fonts/VCR_OSD_MONO_1.001.ttf" id="2_h4jl1"]
+[ext_resource type="Texture2D" uid="uid://bavvo5yvovuc6" path="res://assets/ui/Quadro_de_pistas.png" id="2_inc2r"]
 [ext_resource type="FontFile" uid="uid://bph8ijxjc8xus" path="res://assets/Fonts/DTM-Sans.otf" id="3_inc2r"]
 [ext_resource type="Script" uid="uid://benpfnqtaiuvp" path="res://scripts/puzzle/clue_slot.gd" id="4_h4jl1"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0kytf"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_53kwp"]
 font = ExtResource("2_h4jl1")
@@ -27,14 +30,15 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Dim" type="ColorRect" parent="Root" unique_id=991144879]
+[node name="Dim" type="TextureRect" parent="Root" unique_id=1641546854]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.6901961)
+texture = ExtResource("2_inc2r")
+expand_mode = 2
 
 [node name="Margin" type="MarginContainer" parent="Root" unique_id=986780418]
 layout_mode = 1
@@ -56,6 +60,7 @@ theme_override_constants/separation = 24
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 2.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_0kytf")
 
 [node name="Title" type="Label" parent="Root/Margin/HBox/Board" unique_id=1879221114]
 layout_mode = 0

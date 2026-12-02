@@ -1,0 +1,263 @@
+[gd_scene format=3 uid="uid://b4ww2vfb08yxk"]
+
+[ext_resource type="Shader" uid="uid://clvd8v02pklxk" path="res://shaders/PSXPostProcessing.gdshader" id="1_43a6q"]
+[ext_resource type="PackedScene" uid="uid://cwwwgs1bgj6sk" path="res://scenes/player/player.tscn" id="2_dk6r7"]
+[ext_resource type="PackedScene" uid="uid://dk870i51tsxec" path="res://scenes/player/re_camera.tscn" id="3_ohcyu"]
+[ext_resource type="PackedScene" uid="uid://b2x4bkffljoyo" path="res://scenes/apartamento/escritorio_com_textura.tscn" id="4_wsbyv"]
+[ext_resource type="PackedScene" uid="uid://bosbb414ul6ks" path="res://assets/mapa/apartamento/sala_apartamento.tscn" id="5_hxlkx"]
+[ext_resource type="Script" uid="uid://b10eatxywoqqv" path="res://scripts/interaction/dialogue_interactable.gd" id="6_75cfq"]
+[ext_resource type="Resource" uid="uid://dath6r7imd1h" path="res://dialogues/ligacao.dialogue" id="7_a7o0x"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_p7clj"]
+shader = ExtResource("1_43a6q")
+shader_parameter/enabled = true
+shader_parameter/dithering = true
+shader_parameter/colors = 16
+shader_parameter/dither_size = 2
+
+[sub_resource type="Environment" id="Environment_5klnd"]
+background_mode = 1
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6jt72"]
+size = Vector3(9.363739, 1.5593262, 2.7199707)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0ajd5"]
+size = Vector3(7.194092, 4.8807373, 1.701294)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cue48"]
+size = Vector3(2.3325806, 3.4127197, 9.384888)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_n3wk4"]
+size = Vector3(5.058838, 2.9542236, 1.8985596)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_53kwp"]
+size = Vector3(32.34961, 1, 22.736267)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tk644"]
+size = Vector3(12.256531, 8.35202, 0.17382813)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_goqap"]
+size = Vector3(0.3647461, 8.3116455, 9.307861)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_exddg"]
+size = Vector3(9.784119, 4.9561768, 0.36309814)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pm655"]
+size = Vector3(1, 8.80481, 23.018066)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cnp6p"]
+size = Vector3(12.299744, 7.2803955, 0.71691895)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yh6rx"]
+size = Vector3(0.31878662, 6.953003, 10.038452)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_obudo"]
+size = Vector3(1, 7.2625732, 3.1449585)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a6gxu"]
+size = Vector3(4.168335, 2.5722656, 2.0664063)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u4rt3"]
+size = Vector3(2.072754, 1.7700806, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g6j1g"]
+size = Vector3(1.3144531, 1.5068359, 1.4997559)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0sarx"]
+size = Vector3(1.5424347, 2.2011719, 5.6590347)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oanuv"]
+size = Vector3(24.316895, 5.0288086, 22.252808)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5klnd"]
+size = Vector3(14.2335205, 9.1032715, 10.345093)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8i1c4"]
+size = Vector3(2.0358734, 1.6157837, 1.6773047)
+
+[node name="ApartamentoCena" type="SubViewportContainer" unique_id=1812139747]
+material = SubResource("ShaderMaterial_p7clj")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=1944584723]
+handle_input_locally = false
+size = Vector2i(1280, 720)
+render_target_update_mode = 4
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="SubViewport" unique_id=250944342]
+environment = SubResource("Environment_5klnd")
+
+[node name="escritorio com textura" parent="SubViewport" unique_id=230638972 instance=ExtResource("4_wsbyv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.663006, 0.1579274, 0)
+
+[node name="sala_apartamento" parent="SubViewport" unique_id=2054947623 instance=ExtResource("5_hxlkx")]
+
+[node name="colisoes" type="Node3D" parent="SubViewport" unique_id=865300617]
+
+[node name="moveissala" type="StaticBody3D" parent="SubViewport/colisoes" unique_id=85685071]
+visible = false
+
+[node name="1" type="CollisionShape3D" parent="SubViewport/colisoes/moveissala" unique_id=1532956723]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5669098, 0.65441895, -5.2097187)
+shape = SubResource("BoxShape3D_6jt72")
+
+[node name="2" type="CollisionShape3D" parent="SubViewport/colisoes/moveissala" unique_id=1749505940]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4756904, 1.9403687, -10.429572)
+shape = SubResource("BoxShape3D_0ajd5")
+
+[node name="3" type="CollisionShape3D" parent="SubViewport/colisoes/moveissala" unique_id=628438626]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.100612, 1.2063599, 6.3039274)
+shape = SubResource("BoxShape3D_cue48")
+
+[node name="4" type="CollisionShape3D" parent="SubViewport/colisoes/moveissala" unique_id=692773448]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9942627, 0.9771118, 10.250011)
+shape = SubResource("BoxShape3D_n3wk4")
+
+[node name="colisoeschao" type="StaticBody3D" parent="SubViewport/colisoes" unique_id=1742220016]
+visible = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewport/colisoes/colisoeschao" unique_id=913606062]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.068359, -0.49523234, -0.09286499)
+shape = SubResource("BoxShape3D_53kwp")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="SubViewport/colisoes/colisoeschao" unique_id=2045245785]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.024383545, 4.041873, 11.273926)
+shape = SubResource("BoxShape3D_tk644")
+
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="SubViewport/colisoes/colisoeschao" unique_id=95961393]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.024383545, 4.041873, -11.252716)
+shape = SubResource("BoxShape3D_tk644")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="SubViewport/colisoes/colisoeschao" unique_id=678444124]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.209382, 4.1244364, 6.6564198)
+shape = SubResource("BoxShape3D_goqap")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="SubViewport/colisoes/colisoeschao" unique_id=1110211755]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.209382, 4.1244364, -8.107366)
+shape = SubResource("BoxShape3D_goqap")
+
+[node name="CollisionShape3D6" type="CollisionShape3D" parent="SubViewport/colisoes/colisoeschao" unique_id=1173422281]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.984924, 1.9780884, 2.113817)
+shape = SubResource("BoxShape3D_exddg")
+
+[node name="CollisionShape3D7" type="CollisionShape3D" parent="SubViewport/colisoes/colisoeschao" unique_id=1711310970]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.967316, 1.9780884, -3.482198)
+shape = SubResource("BoxShape3D_exddg")
+
+[node name="CollisionShape3D8" type="CollisionShape3D" parent="SubViewport/colisoes/colisoeschao" unique_id=1524661853]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5057526, 3.9024048, 0.103759766)
+shape = SubResource("BoxShape3D_pm655")
+
+[node name="CollisionShape3D9" type="CollisionShape3D" parent="SubViewport/colisoes/colisoeschao" unique_id=884739399]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.905853, 3.1401978, 5.263384)
+shape = SubResource("BoxShape3D_cnp6p")
+
+[node name="CollisionShape3D10" type="CollisionShape3D" parent="SubViewport/colisoes/colisoeschao" unique_id=1975924969]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.905853, 3.1401978, -5.345998)
+shape = SubResource("BoxShape3D_cnp6p")
+
+[node name="CollisionShape3D11" type="CollisionShape3D" parent="SubViewport/colisoes/colisoeschao" unique_id=481329332]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.097015, 3.294956, 0.014831543)
+shape = SubResource("BoxShape3D_yh6rx")
+
+[node name="CollisionShape3D12" type="CollisionShape3D" parent="SubViewport/colisoes/colisoeschao" unique_id=1410096859]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.635663, 3.1312866, 3.5176554)
+shape = SubResource("BoxShape3D_obudo")
+
+[node name="CollisionShape3D13" type="CollisionShape3D" parent="SubViewport/colisoes/colisoeschao" unique_id=152977121]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.635663, 3.1312866, -4.8118057)
+shape = SubResource("BoxShape3D_obudo")
+
+[node name="moveisescritorio" type="StaticBody3D" parent="SubViewport/colisoes" unique_id=611662176]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.459398, 0, 0)
+visible = false
+
+[node name="1" type="CollisionShape3D" parent="SubViewport/colisoes/moveisescritorio" unique_id=425613447]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.70928955, 0.7861328, -4.001769)
+shape = SubResource("BoxShape3D_a6gxu")
+
+[node name="2" type="CollisionShape3D" parent="SubViewport/colisoes/moveisescritorio" unique_id=1779923638]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.731142, 0.85043335, -2.8793678)
+shape = SubResource("BoxShape3D_u4rt3")
+
+[node name="3" type="CollisionShape3D" parent="SubViewport/colisoes/moveisescritorio" unique_id=2078506276]
+transform = Transform3D(0.91553843, 0, -0.40223053, 0, 1, 0, 0.40223053, 0, 0.91553843, 2.341465, 0.75994146, -3.224215)
+shape = SubResource("BoxShape3D_g6j1g")
+
+[node name="4" type="CollisionShape3D" parent="SubViewport/colisoes/moveisescritorio" unique_id=434218135]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.67737, 1.1769336, -0.71544504)
+shape = SubResource("BoxShape3D_0sarx")
+
+[node name="Lights" type="Node3D" parent="SubViewport" unique_id=1002482278]
+
+[node name="1" type="OmniLight3D" parent="SubViewport/Lights" unique_id=531370810]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6267791, 4.429218, 6.117069)
+light_color = Color(0.99516815, 1, 0.80051, 1)
+omni_range = 15.464676
+
+[node name="5" type="OmniLight3D" parent="SubViewport/Lights" unique_id=709823774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1399465, 2.8412185, 6.117069)
+light_color = Color(0.99516815, 1, 0.80051, 1)
+omni_range = 15.464676
+
+[node name="6" type="OmniLight3D" parent="SubViewport/Lights" unique_id=1751251673]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4313226, 2.8412185, -3.9097238)
+light_color = Color(0.99516815, 1, 0.80051, 1)
+omni_range = 15.464676
+
+[node name="2" type="OmniLight3D" parent="SubViewport/Lights" unique_id=1436837580]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2067554, 4.67674, -6.3398085)
+light_color = Color(0.99516815, 1, 0.80051, 1)
+omni_range = 11.479345
+
+[node name="3" type="OmniLight3D" parent="SubViewport/Lights" unique_id=1832210075]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.515468, 2.3196247, -0.5497696)
+light_color = Color(0.99516815, 1, 0.80051, 1)
+omni_range = 8.20882
+
+[node name="4" type="OmniLight3D" parent="SubViewport/Lights" unique_id=671095081]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.782017, 3.0720925, 0.19949722)
+light_color = Color(0.99516815, 1, 0.80051, 1)
+omni_range = 16.06262
+
+[node name="Player" parent="SubViewport" unique_id=517306222 instance=ExtResource("2_dk6r7")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, -0.20491505)
+
+[node name="ReCamera" parent="SubViewport" unique_id=1567000545 instance=ExtResource("3_ohcyu")]
+transform = Transform3D(-4.3620414e-08, -0.064483024, 0.9979188, -2.8186424e-09, 0.9979188, 0.064483024, -1, 0, -4.3711385e-08, 10.58463, 3.9763157, 0.8561469)
+visible = false
+current = true
+
+[node name="Trigger" parent="SubViewport/ReCamera" index="0" unique_id=1894283272]
+transform = Transform3D(-1, -1.0502697e-08, 8.678961e-08, 0, 0.9927574, 0.12013685, -8.742278e-08, 0.12013685, -0.9927574, -14.402922, 1.6515312, -2.3659732)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewport/ReCamera/Trigger" index="0" unique_id=1197402517]
+transform = Transform3D(1, 9.767357e-09, 6.302514e-10, -9.635192e-09, 0.9937228, -0.1117813, -1.7181705e-09, 0.1117813, 0.9937228, -10.722252, 2.242293, -2.2968354)
+shape = SubResource("BoxShape3D_oanuv")
+
+[node name="CameraEscritorio" parent="SubViewport" unique_id=770251537 instance=ExtResource("3_ohcyu")]
+transform = Transform3D(0.8028517, -0.17112437, 0.5710915, 0.015947312, 0.9637415, 0.2663607, -0.5959653, -0.20474078, 0.77647054, -20.049446, 4.197364, 4.0369287)
+current = true
+
+[node name="Trigger" parent="SubViewport/CameraEscritorio" index="0" unique_id=1894283272]
+transform = Transform3D(-1, -1.0502697e-08, 8.678961e-08, 0, 0.9927574, 0.12013685, -8.742278e-08, 0.12013685, -0.9927574, -27.305887, 1.6515312, -2.3659732)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewport/CameraEscritorio/Trigger" index="0" unique_id=841795894]
+transform = Transform3D(1, 9.767357e-09, 6.302514e-10, -9.634944e-09, 0.9937228, -0.1117813, -1.7183268e-09, 0.1117813, 0.9937228, -4.1054916, 1.0309837, -1.9168499)
+visible = false
+shape = SubResource("BoxShape3D_5klnd")
+
+[node name="telefone" type="Area3D" parent="SubViewport" unique_id=1374970007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0845985, 2.7981877, 10.371161)
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("6_75cfq")
+dialogue_resource = ExtResource("7_a7o0x")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewport/telefone" unique_id=1959793481]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12210846, -0.13101196, -0.17056465)
+shape = SubResource("BoxShape3D_8i1c4")
+debug_color = Color(0.9343123, 0.23511404, 0.27600113, 0.41960785)
+
+[editable path="SubViewport/ReCamera"]
+[editable path="SubViewport/CameraEscritorio"]
