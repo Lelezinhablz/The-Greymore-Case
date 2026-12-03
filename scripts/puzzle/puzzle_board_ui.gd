@@ -4,6 +4,7 @@ class_name PuzzleBoardUI
 
 signal closed
 
+@export var show_undiscovered := true   # mostra as pistas não achadas como "???"
 @export var puzzle_id := "caso_01"
 @export var reward_item: ItemResource                 # opcional
 @export_multiline var solved_text := "Tudo se encaixa. Você descobriu quem saiu da casa."

@@ -7,7 +7,8 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_53kwp"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_goqap"]
-albedo_color = Color(0.62352943, 0.95686275, 0.34509805, 1)
+albedo_color = Color(0.46666667, 0, 0, 1)
+roughness = 0.0
 
 [sub_resource type="BoxMesh" id="BoxMesh_tk644"]
 material = SubResource("StandardMaterial3D_goqap")
@@ -17,6 +18,14 @@ size = Vector3(3, 3, 3)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_tk644"]
 size = Vector3(1.1667709, 1.1525879, 1.1200562)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_exddg"]
+albedo_color = Color(0.8980392, 0.05490196, 0, 1)
+emission_enabled = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_goqap"]
+material = SubResource("StandardMaterial3D_exddg")
+size = Vector3(0.1, 0.1, 0.1)
 
 [node name="Enemy" type="CharacterBody3D" unique_id=814411145]
 collision_layer = 8
@@ -50,3 +59,16 @@ collision_mask = 2
 [node name="CollisionShape3D" type="CollisionShape3D" parent="AttackArea" unique_id=1674913635]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.01039505, 0.003540039, 0.003326416)
 shape = SubResource("BoxShape3D_tk644")
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="." unique_id=1911661677]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0024628043, 0.00022268295)
+amount = 30
+lifetime = 0.61
+use_fixed_seed = true
+seed = 2670856805
+mesh = SubResource("BoxMesh_goqap")
+emission_shape = 3
+emission_box_extents = Vector3(0.5, 0.5, 0.5)
+direction = Vector3(0, 0, 0)
+gravity = Vector3(0, 0, 0)
+initial_velocity_max = 2.0

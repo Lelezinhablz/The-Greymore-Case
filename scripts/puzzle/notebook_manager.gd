@@ -5,15 +5,20 @@ extends Node
 signal clue_added(id: String)
 signal puzzle_solved(puzzle_id: String)
 
-# Banco de pistas: id -> título/texto. Para criar pista nova, adicione aqui.
+const DEFAULT_UNKNOWN_IMAGE := "uid://coaohr6auqjfa"
+# Banco de pistas: id -> título/texto.
 const CLUES := {
-	"mordomo_porta": {
-		"title": "Mordomo na porta dos fundos",
-		"text": "O mordomo saiu pela porta dos fundos às 22h.",
-	},
-	"carro_preto": {
-		"title": "Carro preto",
-		"text": "Um carro preto ficou parado na rua a noite toda.",
+	"arma_crime1": {
+		"title": "A arma do crime",
+		"text": "A arma que foi usada pelo assassino",
+		"image_found": "uid://bsv8fui44exu3",
+		"image_unknown": "uid://cx1l70yfdrijx",
+	}, 
+	"assassino1": {
+		"title": "Assassino",
+		"text": "O desgraçado que o matou",
+		"image_found": "uid://cgbqj0eymqhjd",
+		"image_unknown": "uid://wio2im88p8by",
 	},
 }
 
@@ -21,6 +26,7 @@ var ui_open := false                # true enquanto quadro/tabuleta estiver aber
 var collected: Array[String] = []   # ids, na ordem em que foram coletados
 var _state: Dictionary = {}         # puzzle_id -> { chave: valor }
 var _solved: Dictionary = {}        # puzzle_id -> true
+
 
 func collect_clue(id: String) -> bool:
 	if not CLUES.has(id):
@@ -35,6 +41,19 @@ func collect_clue(id: String) -> bool:
 
 func has_clue(id: String) -> bool:
 	return collected.has(id)
+
+# found = true  -> image_found   (pista encaixada/descoberta)
+# found = false -> image_unknown (pista ainda não encaixada)
+func get_clue_image(id: String, found: bool) -> Texture2D:
+	var data: Dictionary = CLUES.get(id, {})
+	var path: String
+	if found:
+		path = data.get("image_found", "")
+	else:
+		path = data.get("image_unknown", DEFAULT_UNKNOWN_IMAGE)
+	if path != "" and ResourceLoader.exists(path):
+		return load(path) as Texture2D
+	return null
 
 func get_clue(id: String) -> Dictionary:
 	return CLUES.get(id, {})

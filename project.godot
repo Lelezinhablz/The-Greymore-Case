@@ -23,6 +23,7 @@ InventoryScreen="*uid://bbrv863exrwa6"
 DialogueManager="*uid://c3rodes2l3gxb"
 NotebookManager="*uid://blnbl6d8y0b6j"
 ClueToast="*uid://bc818w08oajgm"
+ItemToast="*uid://10auv2dc7gv4"
 
 [dialogue_manager]
 

@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://cguc7xhf1se8c"]
 
-[ext_resource type="Script" uid="uid://bb1taoia1kwa8" path="res://scripts/elevador_servico.gd" id="1_svmy1"]
+[ext_resource type="Script" uid="uid://cbueqkahd4t0c" path="res://scripts/interaction/elevador_elevator.gd" id="1_svmy1"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6ah00"]
 resource_name = "metal"
@@ -145,17 +145,28 @@ _data = {
 &"abre_fecha": SubResource("Animation_31hfq")
 }
 
-[node name="elevador" type="Node3D" unique_id=653596960]
+[sub_resource type="BoxShape3D" id="BoxShape3D_53kwp"]
+size = Vector3(3, 3, 3)
+
+[node name="Elevator" type="Area3D" unique_id=1186216619]
 script = ExtResource("1_svmy1")
 
-[node name="elevador de serviço" type="Node3D" parent="." unique_id=1406043271]
+[node name="Mesh" type="Node3D" parent="." unique_id=1406043271]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23046482, 0)
 
-[node name="Cube" type="MeshInstance3D" parent="elevador de serviço" unique_id=714559507]
+[node name="Cube" type="MeshInstance3D" parent="Mesh" unique_id=714559507]
 mesh = SubResource("ArrayMesh_68u71")
 
-[node name="Cube_001" type="MeshInstance3D" parent="elevador de serviço" unique_id=1601918642]
-transform = Transform3D(1, 2.0946688e-16, 1.4838838e-17, -2.0946688e-16, 1, -1.46951e-40, -1.4837349e-16, -3.107933e-32, 0.10001004, 0, 0, 0.12963092)
+[node name="Cube_001" type="MeshInstance3D" parent="Mesh" unique_id=1601918642]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.10001004, 0, 0, 0.12963092)
 mesh = SubResource("ArrayMesh_mdb83")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="elevador de serviço" unique_id=1270385908]
+[node name="anim_player" type="AnimationPlayer" parent="." unique_id=1270385908]
+root_node = NodePath("../Mesh")
 libraries/ = SubResource("AnimationLibrary_m48wc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2083081448]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.008361816, 0.32281494, 0.0040130615)
+shape = SubResource("BoxShape3D_53kwp")
+
+[node name="alert_sound" type="AudioStreamPlayer3D" parent="." unique_id=965267383]

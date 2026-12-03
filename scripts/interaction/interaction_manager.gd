@@ -35,7 +35,7 @@ func start_dialogue(resource: DialogueResource, start: String = "start") -> void
 
 func _on_dialogue_ended(_resource: DialogueResource) -> void:
 	dialogue_active = false
-	close_menu()  # emite menu_closed e o InteractState volta para o idle
+	close_menu()  
 
 func _on_area_entered(a: Area3D) -> void:
 	print("Manager detectou: ", a.name)
@@ -69,6 +69,8 @@ func _find_best_target() -> Interactable:
 	var forward: Vector3 = -player.global_transform.basis.z
 	for i in nearby:
 		if not is_instance_valid(i):
+			continue
+		if not i.can_interact():       #pinto
 			continue
 		var to_item: Vector3 = i.global_position - player.global_position
 		if use_facing_check and forward.dot(to_item.normalized()) < facing_threshold:

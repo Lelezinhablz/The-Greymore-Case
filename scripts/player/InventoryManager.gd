@@ -7,6 +7,7 @@ var current_index: int = 0
 
 signal equipped_changed
 signal inventory_changed
+signal item_added(item: ItemResource)
 var equipped: Dictionary = {}   # EquipSlot -> ItemResource
 
 
@@ -17,9 +18,9 @@ func _ready():
 	var chavededo = load("res://Resource/chavededo.tres")
 
 	if item_inicial:
-		add_item(item_inicial)
-		add_item(lanterna)
-		add_item(chavededo)
+		add_item(item_inicial, true)
+		add_item(lanterna, true)
+		add_item(chavededo, true)
 		print("Item inicial adicionado: ", item_inicial.name)
 	else:
 		print("ERRO: Não achei o item inicial no caminho especificado!")
@@ -91,9 +92,11 @@ func has_item(item_procurado: Resource) -> bool:
 				
 	return false
 
-func add_item(item_resource: ItemResource):
+func add_item(item_resource: ItemResource, silent := false):
 	items.append(item_resource)
-	inventory_changed.emit() 
+	inventory_changed.emit()
+	if not silent:
+		item_added.emit(item_resource)
 	
 func next_item():
 	if items.is_empty():
