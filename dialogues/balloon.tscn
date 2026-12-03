@@ -193,10 +193,10 @@ autoplay = &"progress"
 
 [node name="CenterContainer" type="CenterContainer" parent="Balloon" unique_id=1087901387]
 layout_mode = 0
-offset_left = 651.0
-offset_top = 165.0
-offset_right = 870.0
-offset_bottom = 202.0
+offset_left = 670.0
+offset_top = 70.0
+offset_right = 1270.0
+offset_bottom = 107.0
 
 [node name="ResponsesMenu" type="VBoxContainer" parent="Balloon/CenterContainer" unique_id=1801308483 node_paths=PackedStringArray("response_template")]
 unique_name_in_owner = true

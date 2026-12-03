@@ -6,7 +6,9 @@
 [ext_resource type="PackedScene" uid="uid://b2x4bkffljoyo" path="res://scenes/apartamento/escritorio_com_textura.tscn" id="4_wsbyv"]
 [ext_resource type="PackedScene" uid="uid://bosbb414ul6ks" path="res://assets/mapa/apartamento/sala_apartamento.tscn" id="5_hxlkx"]
 [ext_resource type="Script" uid="uid://b10eatxywoqqv" path="res://scripts/interaction/dialogue_interactable.gd" id="6_75cfq"]
-[ext_resource type="Resource" uid="uid://dath6r7imd1h" path="res://dialogues/ligacao.dialogue" id="7_a7o0x"]
+[ext_resource type="Resource" uid="uid://cc86entqvq1r5" path="res://dialogues/test.dialogue" id="7_a7o0x"]
+[ext_resource type="Script" uid="uid://bamh8bof3th77" path="res://scripts/re_camera.gd" id="8_a7o0x"]
+[ext_resource type="PackedScene" uid="uid://rdw2ppse8hcq" path="res://scenes/puzzle/quadro.tscn" id="9_8i1c4"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_p7clj"]
 shader = ExtResource("1_43a6q")
@@ -90,6 +92,9 @@ environment = SubResource("Environment_5klnd")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.663006, 0.1579274, 0)
 
 [node name="sala_apartamento" parent="SubViewport" unique_id=2054947623 instance=ExtResource("5_hxlkx")]
+
+[node name="Telefone" parent="SubViewport/sala_apartamento" index="2" unique_id=914300467]
+transform = Transform3D(0.7431448, 0, 0.6691306, 0, 1, 0, -0.6691306, 0, 0.7431448, 1.998317, 2.8087904, 10.2341)
 
 [node name="colisoes" type="Node3D" parent="SubViewport" unique_id=865300617]
 
@@ -220,7 +225,7 @@ light_color = Color(0.99516815, 1, 0.80051, 1)
 omni_range = 16.06262
 
 [node name="Player" parent="SubViewport" unique_id=517306222 instance=ExtResource("2_dk6r7")]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, -0.20491505)
+transform = Transform3D(-1.9542537, 0, -0.42531544, 0, 2, 0, 0.42531544, 0, -1.9542537, 1.1296141, 0, 8.512837)
 
 [node name="ReCamera" parent="SubViewport" unique_id=1567000545 instance=ExtResource("3_ohcyu")]
 transform = Transform3D(-4.3620414e-08, -0.064483024, 0.9979188, -2.8186424e-09, 0.9979188, 0.064483024, -1, 0, -4.3711385e-08, 10.58463, 3.9763157, 0.8561469)
@@ -246,18 +251,30 @@ transform = Transform3D(1, 9.767357e-09, 6.302514e-10, -9.634944e-09, 0.9937228,
 visible = false
 shape = SubResource("BoxShape3D_5klnd")
 
-[node name="telefone" type="Area3D" parent="SubViewport" unique_id=1374970007]
+[node name="telefone" type="Area3D" parent="SubViewport" unique_id=1374970007 node_paths=PackedStringArray("dialogue_camera")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0845985, 2.7981877, 10.371161)
 collision_layer = 16
 collision_mask = 0
 monitoring = false
 script = ExtResource("6_75cfq")
 dialogue_resource = ExtResource("7_a7o0x")
+dialogue_camera = NodePath("ReCamera")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewport/telefone" unique_id=1959793481]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12210846, -0.13101196, -0.17056465)
 shape = SubResource("BoxShape3D_8i1c4")
 debug_color = Color(0.9343123, 0.23511404, 0.27600113, 0.41960785)
 
+[node name="ReCamera" type="Camera3D" parent="SubViewport/telefone" unique_id=878770623]
+transform = Transform3D(-0.94329226, 0, 0.33196348, 0, 1, 0, -0.33196348, 0, -0.94329226, 0.6503389, 0.36081958, -2.508852)
+fov = 86.9
+near = 0.113
+script = ExtResource("8_a7o0x")
+metadata/_custom_type_script = "uid://bamh8bof3th77"
+
+[node name="Quadro" parent="SubViewport" unique_id=1803549538 instance=ExtResource("9_8i1c4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.186272, 4.0715613, -2.3470647)
+
+[editable path="SubViewport/sala_apartamento"]
 [editable path="SubViewport/ReCamera"]
 [editable path="SubViewport/CameraEscritorio"]

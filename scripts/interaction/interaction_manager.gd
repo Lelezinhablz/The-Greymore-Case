@@ -18,16 +18,21 @@ var menu_open := false
 var menu_index := 0
 var options: Array[String] = []
 var dialogue_active := false
+var _previous_camera: Camera3D = null
 
 func _ready():
 	player = get_parent() as CharacterBody3D
 	area_entered.connect(_on_area_entered)
 	area_exited.connect(_on_area_exited)
 
-func start_dialogue(resource: DialogueResource, start: String = "start") -> void:
+func start_dialogue(resource: DialogueResource, start: String = "start", camera: Camera3D = null) -> void:
 	if resource == null:
 		close_menu()
 		return
+	_previous_camera = null
+	if camera != null:
+		_previous_camera = get_viewport().get_camera_3d()
+		camera.make_current()
 	dialogue_active = true
 	dialogue_started.emit()
 	DialogueManager.dialogue_ended.connect(_on_dialogue_ended, CONNECT_ONE_SHOT)
@@ -35,7 +40,10 @@ func start_dialogue(resource: DialogueResource, start: String = "start") -> void
 
 func _on_dialogue_ended(_resource: DialogueResource) -> void:
 	dialogue_active = false
-	close_menu()  
+	if is_instance_valid(_previous_camera):
+		_previous_camera.make_current()   # volta para a câmera de antes
+	_previous_camera = null
+	close_menu()  # emite menu_closed e o InteractState volta para o idle
 
 func _on_area_entered(a: Area3D) -> void:
 	print("Manager detectou: ", a.name)
@@ -91,9 +99,8 @@ func open_menu():
 	menu_open = true
 	menu_index = 0
 
-	# Se o alvo é um NPC/objeto de diálogo, pula o menu e conversa direto
 	if current is DialogueInteractable:
-		start_dialogue(current.dialogue_resource, current.dialogue_start)
+		start_dialogue(current.dialogue_resource, current.dialogue_start, current.dialogue_camera)
 		return
 
 	options = current.get_actions()

@@ -3,6 +3,7 @@ class_name DialogueInteractable
 
 @export var dialogue_resource: DialogueResource
 @export var dialogue_start: String = "start"
+@export var dialogue_camera: Camera3D 
 
 func _ready() -> void:
 	prompt_text = "Falar"
@@ -15,7 +16,7 @@ func get_actions() -> Array[String]:
 func perform_action(action: String, manager: InteractionManager) -> bool:
 	match action:
 		"Falar":
-			manager.start_dialogue(dialogue_resource, dialogue_start)
+			manager.start_dialogue(dialogue_resource, dialogue_start, dialogue_camera)
 			return false  # o manager fecha o menu quando o diálogo acabar
 		_:
 			return true

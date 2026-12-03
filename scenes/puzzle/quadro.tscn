@@ -11,7 +11,7 @@ material = SubResource("StandardMaterial3D_tk644")
 size = Vector3(1.6859741, 1, 0.07589722)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_tk644"]
-size = Vector3(2.01503, 1, 1.2526245)
+size = Vector3(5.198826, 3.133789, 5.389084)
 
 [node name="Quadro" type="Area3D" unique_id=1803549538]
 collision_layer = 16
@@ -22,8 +22,9 @@ prompt_text = "Examinar quadro"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1789501536]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01889038, 0, -0.01020813)
+visible = false
 mesh = SubResource("BoxMesh_53kwp")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1639490554]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0022964478, 0, 0.03225708)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5723171, -1.0668945, -2.0359726)
 shape = SubResource("BoxShape3D_tk644")
