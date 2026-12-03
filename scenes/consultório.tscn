@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://hye1m35twn4w"]
+
+[ext_resource type="Script" uid="uid://c8msfc7svhi8x" path="res://scripts/consultório.gd" id="1_16p2g"]
+
+[node name="Consultório" type="Node" unique_id=1690386158]
+script = ExtResource("1_16p2g")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1877274894]
+layer = 0
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1514621501]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)

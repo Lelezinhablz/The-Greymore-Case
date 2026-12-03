@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://di1pag6r7li57"
+path="res://.godot/imported/psiquiatra1.dialogue-e2018c8606114d2a8ec2f5cd28bb4f1e.tres"
+
+[deps]
+
+source_file="res://dialogues/psiquiatra1.dialogue"
+dest_files=["res://.godot/imported/psiquiatra1.dialogue-e2018c8606114d2a8ec2f5cd28bb4f1e.tres"]
+
+[params]
+
+defaults=true

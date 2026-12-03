@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://0yjgofc84f5k"
+path="res://.godot/imported/anne2.dialogue-a77a2c8be7ff69d290c13b524b81a717.tres"
+
+[deps]
+
+source_file="res://dialogues/anne2.dialogue"
+dest_files=["res://.godot/imported/anne2.dialogue-a77a2c8be7ff69d290c13b524b81a717.tres"]
+
+[params]
+
+defaults=true

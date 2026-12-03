@@ -2,13 +2,18 @@
 
 [ext_resource type="Shader" uid="uid://clvd8v02pklxk" path="res://shaders/PSXPostProcessing.gdshader" id="1_43a6q"]
 [ext_resource type="PackedScene" uid="uid://cwwwgs1bgj6sk" path="res://scenes/player/player.tscn" id="2_dk6r7"]
+[ext_resource type="Script" uid="uid://dg1dpeshx13co" path="res://scripts/cena_apartamento.gd" id="2_kues3"]
 [ext_resource type="PackedScene" uid="uid://dk870i51tsxec" path="res://scenes/player/re_camera.tscn" id="3_ohcyu"]
 [ext_resource type="PackedScene" uid="uid://b2x4bkffljoyo" path="res://scenes/apartamento/escritorio_com_textura.tscn" id="4_wsbyv"]
 [ext_resource type="PackedScene" uid="uid://bosbb414ul6ks" path="res://assets/mapa/apartamento/sala_apartamento.tscn" id="5_hxlkx"]
-[ext_resource type="Script" uid="uid://b10eatxywoqqv" path="res://scripts/interaction/dialogue_interactable.gd" id="6_75cfq"]
-[ext_resource type="Resource" uid="uid://cc86entqvq1r5" path="res://dialogues/test.dialogue" id="7_a7o0x"]
+[ext_resource type="Script" uid="uid://clj57si1orxgs" path="res://scripts/interaction/phone_interactable.gd" id="6_cyhf5"]
+[ext_resource type="Script" uid="uid://dccsbkpeepvxv" path="res://scripts/interaction/phone_call.gd" id="7_xihxt"]
 [ext_resource type="Script" uid="uid://bamh8bof3th77" path="res://scripts/re_camera.gd" id="8_a7o0x"]
+[ext_resource type="Resource" uid="uid://cc86entqvq1r5" path="res://dialogues/anne1.dialogue" id="8_xihxt"]
+[ext_resource type="AudioStream" uid="uid://sjmvhcpgidw2" path="res://assets/audio/sfx/phone-ringing.mp3" id="9_5s7pg"]
 [ext_resource type="PackedScene" uid="uid://rdw2ppse8hcq" path="res://scenes/puzzle/quadro.tscn" id="9_8i1c4"]
+[ext_resource type="Resource" uid="uid://0yjgofc84f5k" path="res://dialogues/anne2.dialogue" id="9_kues3"]
+[ext_resource type="PackedScene" uid="uid://cguc7xhf1se8c" path="res://scenes/apartamento/elevador_servico.tscn" id="10_cl42s"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_p7clj"]
 shader = ExtResource("1_43a6q")
@@ -69,16 +74,35 @@ size = Vector3(1.3144531, 1.5068359, 1.4997559)
 size = Vector3(1.5424347, 2.2011719, 5.6590347)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_oanuv"]
-size = Vector3(24.316895, 5.0288086, 22.252808)
+size = Vector3(10.736633, 5.0288086, 22.252808)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cl42s"]
+size = Vector3(6.083496, 1, 12.564819)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7l8cw"]
+size = Vector3(8.193787, 3.397583, 8.425377)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_5klnd"]
 size = Vector3(14.2335205, 9.1032715, 10.345093)
+
+[sub_resource type="Resource" id="Resource_7vi32"]
+script = ExtResource("7_xihxt")
+id = "anne1"
+dialogue = ExtResource("8_xihxt")
+metadata/_custom_type_script = "uid://dccsbkpeepvxv"
+
+[sub_resource type="Resource" id="Resource_5s7pg"]
+script = ExtResource("7_xihxt")
+id = "anne2"
+dialogue = ExtResource("9_kues3")
+metadata/_custom_type_script = "uid://dccsbkpeepvxv"
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8i1c4"]
 size = Vector3(2.0358734, 1.6157837, 1.6773047)
 
 [node name="ApartamentoCena" type="SubViewportContainer" unique_id=1812139747]
 material = SubResource("ShaderMaterial_p7clj")
+script = ExtResource("2_kues3")
 
 [node name="SubViewport" type="SubViewport" parent="." unique_id=1944584723]
 handle_input_locally = false
@@ -229,15 +253,29 @@ transform = Transform3D(-1.9542537, 0, -0.42531544, 0, 2, 0, 0.42531544, 0, -1.9
 
 [node name="ReCamera" parent="SubViewport" unique_id=1567000545 instance=ExtResource("3_ohcyu")]
 transform = Transform3D(-4.3620414e-08, -0.064483024, 0.9979188, -2.8186424e-09, 0.9979188, 0.064483024, -1, 0, -4.3711385e-08, 10.58463, 3.9763157, 0.8561469)
-visible = false
 current = true
 
 [node name="Trigger" parent="SubViewport/ReCamera" index="0" unique_id=1894283272]
 transform = Transform3D(-1, -1.0502697e-08, 8.678961e-08, 0, 0.9927574, 0.12013685, -8.742278e-08, 0.12013685, -0.9927574, -14.402922, 1.6515312, -2.3659732)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewport/ReCamera/Trigger" index="0" unique_id=1197402517]
-transform = Transform3D(1, 9.767357e-09, 6.302514e-10, -9.635192e-09, 0.9937228, -0.1117813, -1.7181705e-09, 0.1117813, 0.9937228, -10.722252, 2.242293, -2.2968354)
+transform = Transform3D(1, 9.767357e-09, 6.302514e-10, -9.6349995e-09, 0.9937228, -0.1117813, -1.7183197e-09, 0.1117813, 0.9937228, -17.512383, 2.2422915, -2.2968335)
 shape = SubResource("BoxShape3D_oanuv")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="SubViewport/ReCamera/Trigger" index="1" unique_id=385884318]
+transform = Transform3D(1, 9.767357e-09, 6.302514e-10, -9.634804e-09, 0.9937228, -0.1117813, -1.7183197e-09, 0.1117813, 0.9937228, -8.66036, 0.24948001, -7.442122)
+shape = SubResource("BoxShape3D_cl42s")
+
+[node name="ReCamera2" parent="SubViewport" unique_id=705701470 instance=ExtResource("3_ohcyu")]
+transform = Transform3D(0.93808854, -0.02233663, 0.34567463, -2.8186427e-09, 0.9979188, 0.064483024, -0.34639555, -0.060490787, 0.9361362, -1.986331, 3.9763157, 0.8561469)
+current = true
+
+[node name="Trigger" parent="SubViewport/ReCamera2" index="0" unique_id=1894283272]
+transform = Transform3D(-1, -1.0502697e-08, 8.678961e-08, 0, 0.9927574, 0.12013685, -8.742278e-08, 0.12013685, -0.9927574, -14.402922, 1.6515312, -2.3659732)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewport/ReCamera2/Trigger" index="0" unique_id=951801236]
+transform = Transform3D(1, 9.767357e-09, 6.302514e-10, -9.634799e-09, 0.9937228, -0.1117813, -1.7183197e-09, 0.1117813, 0.9937228, -7.4954486, -0.35167897, 3.5353885)
+shape = SubResource("BoxShape3D_7l8cw")
 
 [node name="CameraEscritorio" parent="SubViewport" unique_id=770251537 instance=ExtResource("3_ohcyu")]
 transform = Transform3D(0.8028517, -0.17112437, 0.5710915, 0.015947312, 0.9637415, 0.2663607, -0.5959653, -0.20474078, 0.77647054, -20.049446, 4.197364, 4.0369287)
@@ -251,14 +289,13 @@ transform = Transform3D(1, 9.767357e-09, 6.302514e-10, -9.634944e-09, 0.9937228,
 visible = false
 shape = SubResource("BoxShape3D_5klnd")
 
-[node name="telefone" type="Area3D" parent="SubViewport" unique_id=1374970007 node_paths=PackedStringArray("dialogue_camera")]
+[node name="telefone" type="Area3D" parent="SubViewport" unique_id=1374970007]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0845985, 2.7981877, 10.371161)
 collision_layer = 16
 collision_mask = 0
 monitoring = false
-script = ExtResource("6_75cfq")
-dialogue_resource = ExtResource("7_a7o0x")
-dialogue_camera = NodePath("ReCamera")
+script = ExtResource("6_cyhf5")
+calls = Array[ExtResource("7_xihxt")]([SubResource("Resource_7vi32"), SubResource("Resource_5s7pg")])
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewport/telefone" unique_id=1959793481]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12210846, -0.13101196, -0.17056465)
@@ -272,9 +309,17 @@ near = 0.113
 script = ExtResource("8_a7o0x")
 metadata/_custom_type_script = "uid://bamh8bof3th77"
 
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="SubViewport/telefone" unique_id=1125400978]
+stream = ExtResource("9_5s7pg")
+attenuation_model = 3
+
 [node name="Quadro" parent="SubViewport" unique_id=1803549538 instance=ExtResource("9_8i1c4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.186272, 4.0715613, -2.3470647)
 
+[node name="Elevator" parent="SubViewport" unique_id=1186216619 instance=ExtResource("10_cl42s")]
+transform = Transform3D(0.030793898, 0, 0.9995257, 0, 1, 0, -0.9995257, 0, 0.030793898, -5.914479, 2.4655952, -4.8911963)
+
 [editable path="SubViewport/sala_apartamento"]
 [editable path="SubViewport/ReCamera"]
+[editable path="SubViewport/ReCamera2"]
 [editable path="SubViewport/CameraEscritorio"]

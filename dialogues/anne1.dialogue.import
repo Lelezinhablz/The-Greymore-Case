@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cc86entqvq1r5"
+path="res://.godot/imported/anne1.dialogue-7d1fb976c1a39844b5e647535fb5073e.tres"
+
+[deps]
+
+source_file="res://dialogues/anne1.dialogue"
+dest_files=["res://.godot/imported/anne1.dialogue-7d1fb976c1a39844b5e647535fb5073e.tres"]
+
+[params]
+
+defaults=true

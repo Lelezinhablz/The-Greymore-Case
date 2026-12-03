@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://cbueqkahd4t0c" path="res://scripts/interaction/elevador_elevator.gd" id="1_svmy1"]
 [ext_resource type="AudioStream" uid="uid://ddxx34pgk5den" path="res://assets/audio/sfx/Cabinet Lock Sfx.wav" id="2_0kytf"]
 [ext_resource type="Script" uid="uid://cn2mwpmhiq62a" path="res://scripts/globals/ItemResource.gd" id="2_fpjxv"]
+[ext_resource type="Resource" uid="uid://drudro7l8u46b" path="res://Resource/arquivos1.tres" id="3_c5l2q"]
+[ext_resource type="Resource" uid="uid://cttyl6u0xqqkv" path="res://Resource/caixa.tres" id="4_hvrno"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6ah00"]
 resource_name = "metal"
@@ -152,8 +154,9 @@ size = Vector3(3, 3, 3)
 
 [node name="Elevator" type="Area3D" unique_id=1186216619 node_paths=PackedStringArray("anim_player", "alert_sound")]
 script = ExtResource("1_svmy1")
-reward_items = Array[ExtResource("2_fpjxv")]([null, null])
+reward_items = Array[ExtResource("2_fpjxv")]([ExtResource("3_c5l2q"), ExtResource("4_hvrno")])
 anim_player = NodePath("anim_player")
+open_animation = &"abre_fecha"
 alert_sound = NodePath("alert_sound")
 
 [node name="Mesh" type="Node3D" parent="." unique_id=1406043271]
@@ -169,6 +172,7 @@ mesh = SubResource("ArrayMesh_mdb83")
 [node name="anim_player" type="AnimationPlayer" parent="." unique_id=1270385908]
 root_node = NodePath("../Mesh")
 libraries/ = SubResource("AnimationLibrary_m48wc")
+autoplay = &"CubeAction"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2083081448]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.008361816, 0.32281494, 0.0040130615)
@@ -176,3 +180,5 @@ shape = SubResource("BoxShape3D_53kwp")
 
 [node name="alert_sound" type="AudioStreamPlayer3D" parent="." unique_id=965267383]
 stream = ExtResource("2_0kytf")
+volume_db = 29.799
+pitch_scale = 0.01

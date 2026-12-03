@@ -1,0 +1,18 @@
+~ sessao
+PSIQUIATRA: Boa tarde! Kieran, certo? Quase achei que não fosse aparecer.
+KIERAN: Se eu quiser meu distintivo de volta vou ter que virar um cliente fiel.
+PSIQUIATRA: Haha, é bom manter o bom humor. Sente-se, fique à vontade.
+do Sfx.play("sofa")
+PSIQUIATRA: Bem, você já deve ter sido informado das minhas técnicas. Fique confortável e me escute enquanto guio seu subconsciente, feche os olhos e respire bem lentamente.
+KIERAN: Não querendo ofendê-lo, mas não vou apenas acabar dormindo com essa técnica, doutor?
+PSIQUIATRA: No começo pode sentir que está apenas dormindo, mas garanto, é nesse estado de calmaria pura que a mente fica mais ativa...
+PSIQUIATRA: Agora, vamos começar…
+=> END
+
+~ fim
+do Sfx.play("respiracao")
+do await Sfx.wait(3.0)
+do Sfx.play("caneta")
+do await Sfx.wait(2.5)
+PSIQUIATRA: …Nossa sessão acabou por hoje, nos vemos na próxima semana.
+=> END

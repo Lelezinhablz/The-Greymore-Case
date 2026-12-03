@@ -1,7 +1,15 @@
 extends CanvasLayer
+
+const UNLOCK_PREFIX := "unlock_"
+const UNLOCK_COLOR := Color(1.0, 0.85, 0.1) #corzinha desbloqueaer dialogo
+const TYPE_SPEED := 0.035
+
 ## A basic dialogue balloon for use with Dialogue Manager.
+
+var _pending_unlock_texts: Array[String] = []
 var _prev_mouse_mode: Input.MouseMode = Input.mouse_mode
 var _clue_regex := RegEx.create_from_string("\\[url=([^\\]]+)\\]")
+var _lock_regex := RegEx.create_from_string("^<([A-Za-z0-9_]+)>\\s*")
 @onready var portrait: TextureRect = %Portrait
 
 var portraits := {
@@ -88,6 +96,7 @@ func _ready() -> void:
 	dialogue_label.focus_mode = Control.FOCUS_NONE
 	dialogue_label.meta_underlined = true
 	dialogue_label.meta_clicked.connect(_on_clue_clicked)
+	responses_menu.hide_failed_responses = true   # opção bloqueada fica escondida
 
 	# If the responses menu doesn't have a next action set, use this one
 	if responses_menu.next_action.is_empty():
@@ -116,17 +125,76 @@ func _line_has_pending_clue() -> bool:
 			return true
 	return false
 
+func _prepare_responses(line: DialogueLine) -> void:
+	for r in line.responses:
+		var m := _lock_regex.search(r.text)
+		if m:
+			r.set_meta("unlock_id", m.get_string(1))
+			r.text = r.text.substr(m.get_end())
+		if r.has_meta("unlock_id"):
+			r.is_allowed = DialogueUnlocks.is_unlocked(r.get_meta("unlock_id"))
 
 func _on_clue_clicked(meta: Variant) -> void:
 	get_viewport().set_input_as_handled()   # o clique não avança o diálogo
-	NotebookManager.collect_clue(str(meta))
+	var id := str(meta)
+	if id.begins_with(UNLOCK_PREFIX):
+		_on_unlock_clicked(id.trim_prefix(UNLOCK_PREFIX))
+	else:
+		NotebookManager.collect_clue(id)    
 	balloon.grab_focus.call_deferred()      # garante que o teclado continue avançando
 
+func _on_unlock_clicked(id: String) -> void:
+	if not DialogueUnlocks.unlock(id):
+		return   # já estava desbloqueado
+
+	for r in dialogue_line.responses:
+		if r.has_meta("unlock_id") and r.get_meta("unlock_id") == id:
+			r.is_allowed = true
+			_pending_unlock_texts.append(r.text)
+
+	responses_menu.responses = dialogue_line.responses.duplicate()
+	if responses_menu.visible:
+		_play_unlock_animation()
+
+func _play_unlock_animation() -> void:
+	if _pending_unlock_texts.is_empty():
+		return
+	var texts := _pending_unlock_texts.duplicate()
+	_pending_unlock_texts.clear()
+	await get_tree().process_frame   # espera o menu montar os botões
+
+	for item in responses_menu.get_menu_items():
+		var btn := item as Button
+		if btn == null or not (btn.text in texts):
+			continue
+		_type_button(btn, btn.text)
+
+
+func _type_button(btn: Button, full_text: String) -> void:
+	# amarelo em todos os estados do botão
+	for c in ["font_color", "font_hover_color", "font_focus_color", "font_pressed_color"]:
+		btn.add_theme_color_override(c, UNLOCK_COLOR)
+
+	# reserva a altura final para o botão não "pular" enquanto digita
+	await get_tree().process_frame
+	if not is_instance_valid(btn):
+		return
+	btn.custom_minimum_size.y = btn.size.y
+
+	btn.text = ""
+	for i in full_text.length():
+		if not is_instance_valid(btn):
+			return
+		btn.text = full_text.substr(0, i + 1)
+		await get_tree().create_timer(TYPE_SPEED).timeout
 
 func _process(_delta: float) -> void:
 	if is_instance_valid(dialogue_line):
 		progress.visible = not dialogue_label.is_typing and dialogue_line.responses.size() == 0 and not dialogue_line.has_tag("voice")
 
+
+func is_unlocked(id: String) -> bool:
+	return DialogueUnlocks.is_unlocked(id)
 
 func _unhandled_input(event: InputEvent) -> void:
 	# Rede de segurança: se o foco estiver em outro controle, a tecla de avançar ainda funciona
@@ -190,6 +258,7 @@ func apply_dialogue_line() -> void:
 	dialogue_label.dialogue_line = dialogue_line
 
 	responses_menu.hide()
+	_prepare_responses(dialogue_line)
 	responses_menu.responses = dialogue_line.responses
 
 	# Show our balloon
@@ -210,6 +279,7 @@ func apply_dialogue_line() -> void:
 	elif dialogue_line.responses.size() > 0:
 		balloon.focus_mode = Control.FOCUS_NONE
 		responses_menu.show()
+		_play_unlock_animation()   # <-- nova linha (caso o clique tenha sido durante a digitação)
 	elif dialogue_line.time != "":
 		var time: float = dialogue_line.text.length() * 0.02 if dialogue_line.time == "auto" else dialogue_line.time.to_float()
 		await get_tree().create_timer(time).timeout

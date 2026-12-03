@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://c64a7r7dfvgn3"
+path="res://.godot/imported/kieran_pensamentos.dialogue-2ca0d77336489d908678a8b6f9ed6769.tres"
+
+[deps]
+
+source_file="res://dialogues/kieran_pensamentos.dialogue"
+dest_files=["res://.godot/imported/kieran_pensamentos.dialogue-2ca0d77336489d908678a8b6f9ed6769.tres"]
+
+[params]
+
+defaults=true

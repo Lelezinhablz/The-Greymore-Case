@@ -42,6 +42,10 @@ ANNE: Você ainda tá trabalhando no caso? Kieran você tá afastado e assim voc
 	ANNE: Preciso dele para cuidar da minha mãe. 
 	=> END
 - Se eu não agir o caso vai ser arquivado e haverá mais vítimas, é o que acha certo Anne?
-	ANNE: O que eu acho certo sequer está em jogo aqui. 
-	ANNE: …Queria poder ajudar mais...
-	=> END
+	ANNE: O que eu acho certo sequer está em jogo aqui.
+	ANNE: …Queria poder [color=gold][url=unlock_ajudar_mais]ajudar mais[/url][/color]...
+	- Não estava tentando te arrastar para isso comigo. => fim_ligacao
+	- <ajudar_mais> Acho que pode ajudar sim. Você copia arquivos o dia inteiro, ninguém perceberia uma cópia a mais. => fim_ligacao
+~ fim_ligacao
+ANNE: ………
+=> END

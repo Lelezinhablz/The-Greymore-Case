@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://btq3ueygu0t2y"]
+
+[ext_resource type="Script" uid="uid://c47mikumro1wd" path="res://scenes/apartamento/porta_frente.gd" id="1_t84qp"]
+
+[node name="PortaFrente" type="Area3D" unique_id=1226289392]
+script = ExtResource("1_t84qp")

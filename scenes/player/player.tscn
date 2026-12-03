@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://dywdapapk5xnn" path="res://scripts/state_machine/state_machine.gd" id="4_75vfm"]
 [ext_resource type="Script" uid="uid://bw8n11ed5vmgq" path="res://scripts/states/idle_state.gd" id="5_0owmy"]
 [ext_resource type="Script" uid="uid://liv6vbvvmecd" path="res://scripts/states/move_state.gd" id="6_75vfm"]
+[ext_resource type="Script" uid="uid://gklwjjhj50tf" path="res://scripts/states/cutscene_state.gd" id="6_ugbui"]
 [ext_resource type="Script" uid="uid://ds80s6yiqebvj" path="res://scripts/states/quick_turn_state.gd" id="7_0owmy"]
 [ext_resource type="Script" uid="uid://b63dq3ufpw6ay" path="res://scripts/states/aim_state.gd" id="8_qek5x"]
 [ext_resource type="Script" uid="uid://c7xqyjslxnk4r" path="res://scripts/states/interact_state.gd" id="9_5gtgg"]
@@ -1371,6 +1372,13 @@ script = ExtResource("2_dovo2")
 script = ExtResource("4_75vfm")
 initial_state = NodePath("Idle")
 metadata/_custom_type_script = "uid://dywdapapk5xnn"
+
+[node name="CutsceneState" type="Node" parent="StateMachine" unique_id=170677329 node_paths=PackedStringArray("player", "idle_state", "anim_player")]
+script = ExtResource("6_ugbui")
+player = NodePath("../..")
+idle_state = NodePath("../Idle")
+anim_player = NodePath("../../model/AnimationPlayer")
+metadata/_custom_type_script = "uid://gklwjjhj50tf"
 
 [node name="Idle" type="Node" parent="StateMachine" unique_id=69433515 node_paths=PackedStringArray("move_state", "quick_turn_state", "aim_state", "interact_state", "interaction_manager", "player", "anim_player")]
 script = ExtResource("5_0owmy")
