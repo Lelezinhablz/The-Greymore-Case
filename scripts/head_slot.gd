@@ -4,10 +4,6 @@ class_name HeadSlot
 
 signal head_changed(slot: HeadSlot)
 
-const LABELS := {
-	"sadica": "Sádica\n(olha p/ esquerda)",
-	"triste": "Triste\n(colar de cobra)",
-}
 
 @export var slot_name := ""
 @export var head_id := ""                    # "" = encaixe vazio
@@ -36,15 +32,12 @@ func set_head(id: String) -> void:
 	_tex.texture = head_textures.get(id)
 	if _tex.texture != null:
 		_label.text = ""
-	else:
-		_label.text = LABELS.get(id, "(encaixe)")
 	modulate.a = 1.0 if id != "" else 0.5
 
 func _get_drag_data(_at_position: Vector2) -> Variant:
 	if locked or head_id == "":
 		return null
 	var preview := Label.new()
-	preview.text = LABELS.get(head_id, head_id)
 	set_drag_preview(preview)
 	return {"kind": "head", "from": self}
 

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://btq3ueygu0t2y"]
 
-[ext_resource type="Script" uid="uid://c47mikumro1wd" path="res://scenes/apartamento/porta_frente.gd" id="1_t84qp"]
+[ext_resource type="Script" uid="uid://c47mikumro1wd" path="res://scripts/porta_frente.gd" id="1_t84qp"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_53kwp"]
 size = Vector3(1, 1.7805176, 1)
