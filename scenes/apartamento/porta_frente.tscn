@@ -3,4 +3,7 @@
 [ext_resource type="Script" uid="uid://c47mikumro1wd" path="res://scenes/apartamento/porta_frente.gd" id="1_t84qp"]
 
 [node name="PortaFrente" type="Area3D" unique_id=1226289392]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3476455, 1.0351224, -1.380595)
 script = ExtResource("1_t84qp")
+next_scene = "uid://hye1m35twn4w"
+prompt_text = "Sair"
