@@ -1,11 +1,17 @@
 ~ start
-- KIERAN: Detetive Kieran Williams, quem fala? => continua
-- KIERAN: Alô, com quem falo? => continua
-- KIERAN: ... => continua
+KIERAN: Alô?
+ANNE: Como foi sua primeira sessão?
+KIERAN: Ah, Anne, como sabia que eu já tinha chegado em casa?
+ANNE: Fui eu quem marquei suas sessões, calculei que estaria de volta nesse horário.
+KIERAN: Me ligou somente para dizer que está de olho em mim?
+ANNE: Liguei para dizer que deveria checar seu elevador de serviço e deixar de ser tão cabeça dura.
+KIERAN: Você conseguiu os arquivos? Anne você é incrível! Qual o conteúdo deles?
+ANNE: Guarde seus elogios, se algo acontecer eu não tive nada haver com isso.
+ANNE: E você sabe que não tenho o mínimo interesse em saber detalhes do caso. Olhe por si mesmo, estão na caixa marrom.
+- Obrigado Anne, não vou te incomodar mais.
+	ANNE: Não sei se acredito nisso.
+	=> END!
+- Se eu precisar de outra coisa eu te ligo. 
+	ANNE: Nem pense nisso.
+	=> END!
 
-#(no lugar do nome de quem está do outro lado da linha consta ”???”) 
-~ continua
-ANNE: Oi Kieran, é a Anne
-#(uma animação remove o shader e revela o retrato de Anne Solomon) 
-
-=> END

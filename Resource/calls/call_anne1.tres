@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="PhoneCall" format=3 uid="uid://byh7rfp5we2j0"]
+
+[ext_resource type="Resource" uid="uid://cc86entqvq1r5" path="res://dialogues/anne1.dialogue" id="1_yhf2c"]
+[ext_resource type="Script" uid="uid://dccsbkpeepvxv" path="res://scripts/interaction/phone_call.gd" id="2_34vrg"]
+
+[resource]
+script = ExtResource("2_34vrg")
+id = "anne1"
+dialogue = ExtResource("1_yhf2c")
+metadata/_custom_type_script = "uid://dccsbkpeepvxv"

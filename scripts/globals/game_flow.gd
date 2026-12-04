@@ -2,12 +2,15 @@ extends Node
 
 enum Phase { LIGACAO_ANNE, EXPLORANDO, INDO_AO_PSIQUIATRA, SESSAO, VOLTOU }
 signal phase_changed(new_phase: Phase)
+signal call_requested(call_id: String)
+signal call_finished(call_id: String)
+
+var pending_calls: Array[String] = []    # ligações esperando para tocar
 
 var phase: Phase = Phase.LIGACAO_ANNE
 var flags := {}      # para lembrar coisas entre cenas (ex.: item já pego)
 
 const PENSAMENTOS := preload("res://dialogues/kieran_pensamentos.dialogue")
-
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -25,6 +28,19 @@ func _on_puzzle_solved(id: String) -> void:
 	await get_tree().create_timer(0.8).timeout
 	set_phase(Phase.INDO_AO_PSIQUIATRA)
 	await play_cutscene_dialogue(PENSAMENTOS, "hora_psiquiatra")
+
+
+# QUALQUER script chama isto para fazer o telefone tocar
+func request_call(call_id: String) -> void:
+	if pending_calls.has(call_id):
+		return
+	pending_calls.append(call_id)
+	call_requested.emit(call_id)
+
+func _on_call_finished(call_id: String) -> void:
+	call_finished.emit(call_id)
+	if call_id == "anne_1":
+		set_phase(Phase.EXPLORANDO)
 
 # Trava o player, toca o diálogo e libera
 func play_cutscene_dialogue(res: DialogueResource, title: String) -> void:

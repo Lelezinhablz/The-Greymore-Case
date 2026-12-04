@@ -27,6 +27,7 @@ ItemToast="*uid://10auv2dc7gv4"
 DialogueUnlocks="*uid://c7j502kjetodr"
 GameFlow="*uid://cr7b56tjdox54"
 SceneTransition="*uid://b26tu75um0jf1"
+Sfx="*uid://b0tbewl2q3qnn"
 
 [dialogue_manager]
 

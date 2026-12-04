@@ -11,8 +11,8 @@ PSIQUIATRA: Agora, vamos começar…
 
 ~ fim
 do Sfx.play("respiracao")
-do await Sfx.wait(3.0)
+do Sfx.wait(3.0)
 do Sfx.play("caneta")
-do await Sfx.wait(2.5)
+do Sfx.wait(2.5)
 PSIQUIATRA: …Nossa sessão acabou por hoje, nos vemos na próxima semana.
 => END
