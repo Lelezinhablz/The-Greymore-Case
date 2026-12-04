@@ -1,26 +1,22 @@
 extends Interactable
-class_name FrontDoor
+class_name PortaFrente
 
-@export_file("*.tscn") var next_scene := ""
+@export_file("*.tscn") var next_scene := ""   # cena do consultório
 
 func _ready() -> void:
-	prompt_text = "Abrir porta"
+	prompt_text = "Sair"
+
+func can_interact() -> bool:
+	print("[Porta] fase = ", GameFlow.phase)   # remova depois de testar
+	return GameFlow.phase == GameFlow.Phase.INDO_AO_PSIQUIATRA
 
 func get_actions() -> Array[String]:
 	return ["Abrir", "Sair"]
 
-func perform_action(action: String, manager: InteractionManager) -> bool:
+func perform_action(action: String, _manager: InteractionManager) -> bool:
 	if action != "Abrir":
 		return true
-	if GameFlow.phase != GameFlow.Phase.INDO_AO_PSIQUIATRA:
-		manager.message_requested.emit("Ainda não. Preciso entender o que está acontecendo.")
-		return false
 	GameFlow.set_phase(GameFlow.Phase.SESSAO)
-	_go()
+	Sfx.play("porta")
+	ShaderTransition.change_scene(next_scene)
 	return true
-
-func _go() -> void:
-	await SceneTransition.fade_out(0.6)          # tela preta
-	Sfx.play("porta")                            # som de porta abrindo
-	await SceneTransition.show_text("Consultório do Dr. ...\nTarde", 3.0)
-	await SceneTransition.change_scene(next_scene)
