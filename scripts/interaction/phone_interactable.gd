@@ -12,12 +12,14 @@ func _ready() -> void:
 	_try_ring_next()               # pega ligações pedidas antes da cena carregar
 
 func _try_ring_next(_id := "") -> void:
+	print("[Phone] tentando tocar. pending=", _pending, " fila=", GameFlow.pending_calls, " calls=", calls.size())
 	if _pending != null or GameFlow.pending_calls.is_empty():
 		return
 	var id: String = GameFlow.pending_calls[0]
 	for c in calls:
 		if c.id == id:
 			_pending = c
+			print("[Phone] tocando, ring_sound = ", ring_sound)
 			if ring_sound:
 				ring_sound.play()
 			return

@@ -104,4 +104,5 @@ func close() -> void:
 	get_tree().paused = false
 	Input.mouse_mode = _prev_mouse_mode
 	closed.emit()
+	GameFlow.on_board_viewed()
 	queue_free()

@@ -41,6 +41,20 @@ func _on_call_finished(call_id: String) -> void:
 	call_finished.emit(call_id)
 	if call_id == "anne_1":
 		set_phase(Phase.EXPLORANDO)
+		await get_tree().create_timer(0.5).timeout   # deixa o InteractionManager fechar o menu antes
+		flags["pensou_quadro"] = true
+		await play_cutscene_dialogue(PENSAMENTOS, "ir_ao_quadro")
+
+# chamado pelo quadro quando o jogador o fecha
+func on_board_viewed() -> void:
+	if phase != Phase.EXPLORANDO:
+		return
+	if not flags.get("pensou_quadro", false) or flags.get("pensou_psiquiatra", false):
+		return
+	flags["pensou_psiquiatra"] = true
+	await get_tree().create_timer(0.5).timeout
+	set_phase(Phase.INDO_AO_PSIQUIATRA)
+	await play_cutscene_dialogue(PENSAMENTOS, "hora_psiquiatra")
 
 # Trava o player, toca o diálogo e libera
 func play_cutscene_dialogue(res: DialogueResource, title: String) -> void:

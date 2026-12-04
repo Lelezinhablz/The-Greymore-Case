@@ -24,6 +24,7 @@
 [ext_resource type="Texture2D" uid="uid://bschp1s3sw1fs" path="res://assets/mapa/apartamento/sala_apartamento_mesa cozinha.png" id="12_jyku4"]
 [ext_resource type="Texture2D" uid="uid://chk4ynl3677vd" path="res://assets/mapa/apartamento/sala_apartamento_teto e detalhes sala.png" id="13_uk210"]
 [ext_resource type="PackedScene" uid="uid://dve55ghvelupr" path="res://assets/mapa/apartamento/escritorio com textura.glb" id="14_kues3"]
+[ext_resource type="Script" uid="uid://c47mikumro1wd" path="res://scenes/apartamento/porta_frente.gd" id="25_hyvlb"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_p7clj"]
 shader = ExtResource("1_43a6q")
@@ -416,23 +417,29 @@ size = Vector3(1.3144531, 1.5068359, 1.4997559)
 [sub_resource type="BoxShape3D" id="BoxShape3D_0sarx"]
 size = Vector3(1.5424347, 2.2011719, 5.6590347)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_hyvlb"]
+size = Vector3(1.9658356, 1.9418335, 1.3762207)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_oanuv"]
-size = Vector3(10.736633, 5.0288086, 15.375549)
+size = Vector3(9.560196, 5.0288086, 15.375549)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_cl42s"]
-size = Vector3(6.083496, 1, 12.564819)
+size = Vector3(5.046814, 4.976074, 10.866531)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_g271p"]
 size = Vector3(19.05957, 4.132324, 8.256836)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7l8cw"]
-size = Vector3(8.193787, 3.397583, 8.425377)
+size = Vector3(4.75103, 3.3910522, 10.350729)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vrwh1"]
+size = Vector3(7.286072, 1, 6.548889)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_5klnd"]
 size = Vector3(11.300064, 7.6933594, 2.8157043)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_qjbku"]
-size = Vector3(2.753418, 1, 8.241028)
+size = Vector3(2.1364746, 1, 8.241028)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8tpnw"]
 size = Vector3(8.175903, 1, 5.80072)
@@ -440,17 +447,25 @@ size = Vector3(8.175903, 1, 5.80072)
 [sub_resource type="BoxShape3D" id="BoxShape3D_8i1c4"]
 size = Vector3(2.0358734, 1.6157837, 1.6773047)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_t84qp"]
+size = Vector3(3.5127869, 4.7665405, 2.3774414)
+
 [node name="ApartamentoCena" type="SubViewportContainer" unique_id=1812139747]
 material = SubResource("ShaderMaterial_p7clj")
 script = ExtResource("2_kues3")
 
 [node name="SubViewport" type="SubViewport" parent="." unique_id=1944584723]
 handle_input_locally = false
+audio_listener_enable_2d = true
+audio_listener_enable_3d = true
 size = Vector2i(1280, 720)
 render_target_update_mode = 4
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="SubViewport" unique_id=250944342]
 environment = SubResource("Environment_5klnd")
+
+[node name="escritorio com textura" parent="SubViewport" unique_id=688923706 instance=ExtResource("14_kues3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.60988, 0, 0)
 
 [node name="sala_apartamento" parent="SubViewport" unique_id=2054947623 instance=ExtResource("5_hxlkx")]
 
@@ -556,6 +571,10 @@ shape = SubResource("BoxShape3D_g6j1g")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.67737, 1.1769336, -0.71544504)
 shape = SubResource("BoxShape3D_0sarx")
 
+[node name="elevador" type="CollisionShape3D" parent="SubViewport/colisoes/moveisescritorio" unique_id=1633444248]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.811561, 2.1844106, 2.2064338)
+shape = SubResource("BoxShape3D_hyvlb")
+
 [node name="Lights" type="Node3D" parent="SubViewport" unique_id=1002482278]
 
 [node name="1" type="OmniLight3D" parent="SubViewport/Lights" unique_id=531370810]
@@ -589,74 +608,89 @@ light_color = Color(0.99516815, 1, 0.80051, 1)
 omni_range = 9.541703
 omni_attenuation = 0.884
 
-[node name="Player" parent="SubViewport" unique_id=517306222 instance=ExtResource("2_dk6r7")]
-transform = Transform3D(-1.9542537, 0, -0.42531544, 0, 2, 0, 0.42531544, 0, -1.9542537, 1.1296141, 0, 8.512837)
+[node name="Cameras" type="Node3D" parent="SubViewport" unique_id=217819759]
+visible = false
 
-[node name="ReCamera" parent="SubViewport" unique_id=1567000545 instance=ExtResource("3_ohcyu")]
+[node name="CameraSala" parent="SubViewport/Cameras" unique_id=1567000545 instance=ExtResource("3_ohcyu")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.464733, 3.5374162, 4.3823547)
 current = true
 
-[node name="Trigger" parent="SubViewport/ReCamera" index="0" unique_id=1894283272]
+[node name="Trigger" parent="SubViewport/Cameras/CameraSala" index="0" unique_id=1894283272]
 transform = Transform3D(-1, -1.0502697e-08, 8.678961e-08, 0, 0.9927574, 0.12013685, -8.742278e-08, 0.12013685, -0.9927574, -14.402922, 1.6515312, -2.3659732)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewport/ReCamera/Trigger" index="0" unique_id=1197402517]
-transform = Transform3D(1, 9.767357e-09, 6.302514e-10, -9.634901e-09, 0.9937228, -0.1117813, -1.7183197e-09, 0.1117813, 0.9937228, -17.512383, 2.6266658, -5.713877)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewport/Cameras/CameraSala/Trigger" index="0" unique_id=1197402517]
+transform = Transform3D(1, 9.767357e-09, 6.302514e-10, -9.6348405e-09, 0.9937228, -0.1117813, -1.7183126e-09, 0.1117813, 0.9937228, -18.100601, 2.6266658, -5.7138767)
 shape = SubResource("BoxShape3D_oanuv")
 
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="SubViewport/ReCamera/Trigger" index="1" unique_id=385884318]
-transform = Transform3D(1, 9.767357e-09, 6.302514e-10, -9.634804e-09, 0.9937228, -0.1117813, -1.7183197e-09, 0.1117813, 0.9937228, -8.66036, 0.24948001, -7.442122)
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="SubViewport/Cameras/CameraSala/Trigger" index="1" unique_id=385884318]
+transform = Transform3D(1, 9.767357e-09, 6.302514e-10, -9.634483e-09, 0.9937228, -0.1117813, -1.7183126e-09, 0.1117813, 0.9937228, -10.125723, 2.3199546, -8.063705)
 shape = SubResource("BoxShape3D_cl42s")
 
-[node name="ReCamera4" parent="SubViewport" unique_id=61667943 instance=ExtResource("3_ohcyu")]
+[node name="CameraCozinha" parent="SubViewport/Cameras" unique_id=61667943 instance=ExtResource("3_ohcyu")]
 transform = Transform3D(0.81986463, 0, 0.5725574, 0, 1, 0, -0.5725574, 0, 0.81986463, 1.793386, 3.5374162, 0.893536)
 current = true
 
-[node name="Trigger" parent="SubViewport/ReCamera4" index="0" unique_id=1894283272]
+[node name="Trigger" parent="SubViewport/Cameras/CameraCozinha" index="0" unique_id=1894283272]
 transform = Transform3D(-1, -1.0502697e-08, 8.678961e-08, 0, 0.9927574, 0.12013685, -8.742278e-08, 0.12013685, -0.9927574, -14.402922, 1.6515312, -2.3659732)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewport/ReCamera4/Trigger" index="0" unique_id=298883883]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewport/Cameras/CameraCozinha/Trigger" index="0" unique_id=298883883]
 transform = Transform3D(1, -2.7533531e-14, 3.5527137e-14, 1.3944401e-13, 0.9999964, 2.2351742e-07, -7.1054274e-15, -2.2351742e-07, 0.9999964, -10.645367, -0.26830566, 7.9087625)
 shape = SubResource("BoxShape3D_g271p")
 
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="SubViewport/ReCamera4/Trigger" index="1" unique_id=951801236]
-transform = Transform3D(1, 9.767357e-09, 6.302514e-10, -9.634797e-09, 0.9937228, -0.1117813, -1.7183197e-09, 0.1117813, 0.9937228, -7.4954486, -0.35167897, 3.5353885)
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="SubViewport/Cameras/CameraCozinha/Trigger" index="1" unique_id=951801236]
+transform = Transform3D(1, 9.767357e-09, 6.302514e-10, -9.634505e-09, 0.9937228, -0.1117813, -1.7183126e-09, 0.1117813, 0.9937228, -10.019836, -0.43842494, 4.277333)
 shape = SubResource("BoxShape3D_7l8cw")
 
-[node name="CameraEscritorio" parent="SubViewport" unique_id=770251537 instance=ExtResource("3_ohcyu")]
+[node name="CameraCorredor" parent="SubViewport/Cameras" unique_id=99597359 instance=ExtResource("3_ohcyu")]
+transform = Transform3D(-0.45143592, 0, 0.8923036, 0, 1, 0, -0.8923036, 0, -0.45143592, -6.8530583, 2.903289, -1.2587868)
+current = true
+
+[node name="Trigger" parent="SubViewport/Cameras/CameraCorredor" index="0" unique_id=1894283272]
+transform = Transform3D(-1, -1.0502697e-08, 8.678961e-08, 0, 0.9927574, 0.12013685, -8.742278e-08, 0.12013685, -0.9927574, -14.402922, 1.6515312, -2.3659732)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewport/Cameras/CameraCorredor/Trigger" index="0" unique_id=1911531854]
+transform = Transform3D(1, -1.9706459e-14, 1.3358203e-12, 2.220446e-13, 0.99296284, -0.118403755, -4.973799e-14, 0.118403755, 0.99296284, -3.1017618, 0.22793412, -1.8633856)
+shape = SubResource("BoxShape3D_vrwh1")
+
+[node name="CameraEscritorio" parent="SubViewport/Cameras" unique_id=770251537 instance=ExtResource("3_ohcyu")]
 transform = Transform3D(0.8257579, -0.1629065, 0.53998643, 0.015947314, 0.9637415, 0.26636067, -0.5637992, -0.2113381, 0.79841506, -16.877241, 4.197364, 4.749874)
 current = true
 fov = 68.8
 
-[node name="Trigger" parent="SubViewport/CameraEscritorio" index="0" unique_id=1894283272]
+[node name="Trigger" parent="SubViewport/Cameras/CameraEscritorio" index="0" unique_id=1894283272]
 transform = Transform3D(-1, -1.0502697e-08, 8.678961e-08, 0, 0.9927574, 0.12013685, -8.742278e-08, 0.12013685, -0.9927574, -27.305887, 1.6515312, -2.3659732)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewport/CameraEscritorio/Trigger" index="0" unique_id=841795894]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewport/Cameras/CameraEscritorio/Trigger" index="0" unique_id=841795894]
 transform = Transform3D(1, 9.767357e-09, 6.302514e-10, -9.634756e-09, 0.9937228, -0.1117813, -1.7183197e-09, 0.1117813, 0.9937228, -5.200302, 0.7512753, -5.7367125)
 shape = SubResource("BoxShape3D_5klnd")
 
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="SubViewport/CameraEscritorio/Trigger" index="1" unique_id=1551358114]
-transform = Transform3D(1, 9.767357e-09, 6.302514e-10, -9.634485e-09, 0.9937228, -0.1117813, -1.7183126e-09, 0.1117813, 0.9937228, -10.579826, 0.16799319, -0.73513603)
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="SubViewport/Cameras/CameraEscritorio/Trigger" index="1" unique_id=1551358114]
+transform = Transform3D(1, 9.767357e-09, 6.302514e-10, -9.63444e-09, 0.9937228, -0.1117813, -1.7183197e-09, 0.1117813, 0.9937228, -10.271355, 0.16799343, -0.73513603)
 shape = SubResource("BoxShape3D_qjbku")
 
-[node name="CameraEscritorio2" parent="SubViewport" unique_id=1743688997 instance=ExtResource("3_ohcyu")]
+[node name="CameraEscritorio2" parent="SubViewport/Cameras" unique_id=1743688997 instance=ExtResource("3_ohcyu")]
 transform = Transform3D(0.8257579, -0.1629065, 0.53998643, 0.015947314, 0.9637415, 0.26636067, -0.5637992, -0.2113381, 0.79841506, -20.728115, 4.197364, 2.4765477)
 current = true
 fov = 68.8
 
-[node name="Trigger" parent="SubViewport/CameraEscritorio2" index="0" unique_id=1894283272]
+[node name="Trigger" parent="SubViewport/Cameras/CameraEscritorio2" index="0" unique_id=1894283272]
 transform = Transform3D(-1, -1.0502697e-08, 8.678961e-08, 0, 0.9927574, 0.12013685, -8.742278e-08, 0.12013685, -0.9927574, -27.305887, 1.6515312, -2.3659732)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewport/CameraEscritorio2/Trigger" index="0" unique_id=1685332967]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewport/Cameras/CameraEscritorio2/Trigger" index="0" unique_id=1685332967]
 transform = Transform3D(1, -2.7533531e-14, 3.5527137e-14, 1.9095836e-13, 0.9999964, 2.2351742e-07, -2.1316282e-14, -2.2351742e-07, 0.9999964, -4.3591805, 0.32289732, -0.8265674)
 shape = SubResource("BoxShape3D_8tpnw")
 
-[node name="telefone" type="Area3D" parent="SubViewport" unique_id=1374970007]
+[node name="Player" parent="SubViewport" unique_id=517306222 instance=ExtResource("2_dk6r7")]
+transform = Transform3D(-1.9542537, 0, -0.42531544, 0, 2, 0, 0.42531544, 0, -1.9542537, 1.1296141, 0, 8.512837)
+
+[node name="telefone" type="Area3D" parent="SubViewport" unique_id=1374970007 node_paths=PackedStringArray("ring_sound")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0845985, 2.7981877, 10.371161)
 collision_layer = 16
 collision_mask = 0
 monitoring = false
 script = ExtResource("6_cyhf5")
 calls = Array[ExtResource("7_xihxt")]([ExtResource("9_kues3"), ExtResource("10_mmp5y")])
+ring_sound = NodePath("AudioStreamPlayer3D")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewport/telefone" unique_id=1959793481]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12210846, -0.13101196, -0.17056465)
@@ -672,20 +706,27 @@ metadata/_custom_type_script = "uid://bamh8bof3th77"
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="SubViewport/telefone" unique_id=1125400978]
 stream = ExtResource("9_5s7pg")
-volume_db = 80.0
-max_distance = 1547.91
+max_distance = 40.0
 
 [node name="Quadro" parent="SubViewport" unique_id=1803549538 instance=ExtResource("9_8i1c4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.186272, 4.0715613, -2.3470647)
 
 [node name="Elevator" parent="SubViewport" unique_id=1186216619 instance=ExtResource("10_cl42s")]
-transform = Transform3D(0.030793898, 0, 0.9995257, 0, 1, 0, -0.9995257, 0, 0.030793898, -5.914479, 2.4655952, -4.8911963)
+transform = Transform3D(-0.9999473, 0, 0.010272361, 0, 1, 0, -0.010272361, 0, -0.9999473, -12.612341, 1.8740971, 1.9103792)
 
-[node name="escritorio com textura" parent="SubViewport" unique_id=688923706 instance=ExtResource("14_kues3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.60988, 0, 0)
+[node name="PortaFrente" type="Area3D" parent="SubViewport" unique_id=1226289392]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5613327, 3.0928764, -7.5894265)
+script = ExtResource("25_hyvlb")
+next_scene = "uid://hye1m35twn4w"
+prompt_text = "Sair"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewport/PortaFrente" unique_id=422105756]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0504141, -0.5265808, -0.107666016)
+shape = SubResource("BoxShape3D_t84qp")
 
 [editable path="SubViewport/sala_apartamento"]
-[editable path="SubViewport/ReCamera"]
-[editable path="SubViewport/ReCamera4"]
-[editable path="SubViewport/CameraEscritorio"]
-[editable path="SubViewport/CameraEscritorio2"]
+[editable path="SubViewport/Cameras/CameraSala"]
+[editable path="SubViewport/Cameras/CameraCozinha"]
+[editable path="SubViewport/Cameras/CameraCorredor"]
+[editable path="SubViewport/Cameras/CameraEscritorio"]
+[editable path="SubViewport/Cameras/CameraEscritorio2"]

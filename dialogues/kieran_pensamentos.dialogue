@@ -8,4 +8,12 @@
 ANNE: Oi Kieran, é a Anne
 #(uma animação remove o shader e revela o retrato de Anne Solomon) 
 
+~ ir_ao_quadro
+KIERAN: Preciso analisar o caso no quadro de pistas.
+=> END
+
+~ hora_psiquiatra
+KIERAN: Hora de ir ver o psiquiatra.
+=> END
+
 => END
