@@ -15,6 +15,8 @@
 [ext_resource type="Script" uid="uid://buo1jfld7fba7" path="res://scripts/enemy/enemy.gd" id="13_h60qv"]
 [ext_resource type="Script" uid="uid://hfiylteykgxo" path="res://scripts/health_component.gd" id="14_pu3ay"]
 [ext_resource type="Script" uid="uid://8ob77he0tcym" path="res://scripts/player/aim_target.gd" id="15_rhag5"]
+[ext_resource type="PackedScene" uid="uid://dwlu82lp0ny3f" path="res://scenes/departamento/caixa_model.tscn" id="16_pu3ay"]
+[ext_resource type="PackedScene" uid="uid://bk3pocs511kn2" path="res://scenes/Itens/revolver_pickup.tscn" id="17_rhag5"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_53kwp"]
 shader = ExtResource("1_rqur1")
@@ -161,6 +163,8 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_0fc25")
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_rhag5"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ajllk"]
 resource_name = "Table_S"
 cull_mode = 2
@@ -287,6 +291,9 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_55rnn")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nb8s4"]
+size = Vector3(0.68917847, 0.80285645, 1.5800171)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x6fol"]
 resource_name = "chalkboard"
@@ -440,22 +447,28 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_nvrn8")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_yh6rx"]
-size = Vector3(0.726593, 1.0839844, 0.76135254)
+size = Vector3(0.80261993, 1.2539063, 0.99050903)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_53kwp"]
-size = Vector3(16.100647, 0.7402344, 10.604736)
+size = Vector3(24.993912, 0.7402344, 10.604736)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pu3ay"]
+size = Vector3(0.36035156, 5.1225586, 8.49942)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_s6yti"]
-size = Vector3(0.28320313, 5.1225586, 10.474426)
+size = Vector3(0.36035156, 5.1225586, 10.474426)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e0yat"]
+size = Vector3(21.837425, 3.9022217, 0.33624268)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8fr0n"]
+size = Vector3(0.9510727, 3.9022217, 0.33624268)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_xwxo3"]
-size = Vector3(13.562073, 3.9022217, 0.6381836)
+size = Vector3(24.875187, 3.9022217, 0.33624268)
 
 [sub_resource type="Environment" id="Environment_5klnd"]
 background_mode = 1
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_lksgo"]
-size = Vector3(21.28955, 5.303711, 12.010498)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_oj1v7"]
 
@@ -480,6 +493,30 @@ emission_enabled = true
 material = SubResource("StandardMaterial3D_exddg")
 size = Vector3(0.1, 0.1, 0.1)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_lksgo"]
+size = Vector3(6.4721947, 2.8294678, 7.276329)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ltpg6"]
+size = Vector3(1.3766403, 2.8294678, 2.206955)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cue48"]
+size = Vector3(2.5334473, 1, 3.909668)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6jt72"]
+size = Vector3(3.6762695, 3.4980469, 7.5628967)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jinnm"]
+size = Vector3(2.6230469, 1, 3.6758423)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4we6a"]
+size = Vector3(24.348328, 1, 1.745884)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0ajd5"]
+size = Vector3(9.952515, 2.7114258, 1.3468018)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4xuup"]
+size = Vector3(2.5341797, 2.0615234, 2.2514648)
+
 [node name="Departamentocena" type="SubViewportContainer" unique_id=931401908]
 material = SubResource("ShaderMaterial_53kwp")
 
@@ -495,15 +532,133 @@ transform = Transform3D(-1, 0, -3.2584137e-07, 0, 1, 0, 3.2584137e-07, 0, -1, -0
 mesh = SubResource("ArrayMesh_7v106")
 
 [node name="Plywood_003" type="MeshInstance3D" parent="SubViewport/departamento" unique_id=1955112277]
-transform = Transform3D(-0.009156437, -0.06703595, 0.64245117, -0.6400607, 0.08742655, 7.369566e-08, -0.08694575, -0.6365406, -0.0676584, 10.788524, 1.0974677, -5.7201757)
+transform = Transform3D(-0.009156437, -0.06703595, 0.64245117, -0.6400607, 0.08742655, 7.369566e-08, -0.08694575, -0.6365406, -0.0676584, 5.430283, 1.0974677, -5.6783767)
 mesh = SubResource("ArrayMesh_4y5bv")
 
+[node name="StaticBody3D" type="StaticBody3D" parent="SubViewport/departamento/Plywood_003" unique_id=738594319]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewport/departamento/Plywood_003/StaticBody3D" unique_id=1660538748]
+transform = Transform3D(1, -7.4505806e-08, 2.7939677e-09, 0, 0.9999999, 1.1175871e-07, 0, 1.4901161e-08, 0.9999979, 0, 0, 0)
+shape = SubResource("BoxShape3D_rhag5")
+
 [node name="Plywood_004" type="MeshInstance3D" parent="SubViewport/departamento" unique_id=803519768]
-transform = Transform3D(0.646004, 0, 0, 0, 0.1010573, -0.63805073, 0, 0.6380506, 0.10105732, 10.412368, 0.7349256, -5.149306)
+transform = Transform3D(0.646004, 0, 0, 0, -2.823773e-08, -0.64600414, 0, 0.64600396, -2.8237737e-08, 10.684231, 0.7349256, -7.529806)
+mesh = SubResource("ArrayMesh_4y5bv")
+
+[node name="Plywood_010" type="MeshInstance3D" parent="SubViewport/departamento" unique_id=245553062]
+transform = Transform3D(-2.8237732e-08, 0.646004, -2.8237737e-08, 0, -2.8237732e-08, -0.64600414, -0.646004, -2.8237732e-08, 1.2343107e-15, 11.6910515, 0.7349256, -6.5498805)
+mesh = SubResource("ArrayMesh_4y5bv")
+
+[node name="Plywood_022" type="MeshInstance3D" parent="SubViewport/departamento" unique_id=18401033]
+transform = Transform3D(-2.8237732e-08, 0.646004, -2.8237737e-08, 0, -2.8237732e-08, -0.64600414, -0.646004, -2.8237732e-08, 1.2343107e-15, -13.189139, 0.7349256, -6.5498805)
+mesh = SubResource("ArrayMesh_4y5bv")
+
+[node name="Plywood_023" type="MeshInstance3D" parent="SubViewport/departamento" unique_id=911114288]
+transform = Transform3D(-2.8237732e-08, 0.646004, -2.8237737e-08, 0, -2.8237732e-08, -0.64600414, -0.646004, -2.8237732e-08, 1.2343107e-15, 11.6910515, 2.0214005, -6.5498805)
+mesh = SubResource("ArrayMesh_4y5bv")
+
+[node name="Plywood_024" type="MeshInstance3D" parent="SubViewport/departamento" unique_id=1767809574]
+transform = Transform3D(-2.8237732e-08, 0.646004, -2.8237737e-08, 0, -2.8237732e-08, -0.64600414, -0.646004, -2.8237732e-08, 1.2343107e-15, -13.189139, 2.0214005, -6.5498805)
 mesh = SubResource("ArrayMesh_4y5bv")
 
 [node name="Plywood_005" type="MeshInstance3D" parent="SubViewport/departamento" unique_id=1763766295]
-transform = Transform3D(0.646004, 0, 0, 0, 0.1010573, -0.63805073, 0, 0.6380506, 0.10105732, 10.412368, 0.7349256, -5.149306)
+transform = Transform3D(0.646004, 0, 0, 0, -2.823773e-08, -0.64600414, 0, 0.64600396, -2.8237737e-08, 8.689523, 0.7349256, -7.535037)
+mesh = SubResource("ArrayMesh_4y5bv")
+
+[node name="Plywood_011" type="MeshInstance3D" parent="SubViewport/departamento" unique_id=282301291]
+transform = Transform3D(0.646004, 0, 0, 0, -2.823773e-08, -0.64600414, 0, 0.64600396, -2.8237737e-08, 6.7075453, 0.7349256, -7.535037)
+mesh = SubResource("ArrayMesh_4y5bv")
+
+[node name="Plywood_012" type="MeshInstance3D" parent="SubViewport/departamento" unique_id=194567094]
+transform = Transform3D(0.646004, 0, 0, 0, -2.823773e-08, -0.64600414, 0, 0.64600396, -2.8237737e-08, 4.726287, 0.7349256, -7.535037)
+mesh = SubResource("ArrayMesh_4y5bv")
+
+[node name="Plywood_013" type="MeshInstance3D" parent="SubViewport/departamento" unique_id=615183106]
+transform = Transform3D(0.646004, 0, 0, 0, -2.823773e-08, -0.64600414, 0, 0.64600396, -2.8237737e-08, 2.7543168, 0.7349256, -7.535037)
+mesh = SubResource("ArrayMesh_4y5bv")
+
+[node name="Plywood_014" type="MeshInstance3D" parent="SubViewport/departamento" unique_id=172629120]
+transform = Transform3D(0.646004, 0, 0, 0, -2.823773e-08, -0.64600414, 0, 0.64600396, -2.8237737e-08, 0.75964284, 0.7349256, -7.529806)
+mesh = SubResource("ArrayMesh_4y5bv")
+
+[node name="Plywood_015" type="MeshInstance3D" parent="SubViewport/departamento" unique_id=587137374]
+transform = Transform3D(0.646004, 0, 0, 0, -2.823773e-08, -0.64600414, 0, 0.64600396, -2.8237737e-08, -1.2350652, 0.7349256, -7.535037)
+mesh = SubResource("ArrayMesh_4y5bv")
+
+[node name="Plywood_016" type="MeshInstance3D" parent="SubViewport/departamento" unique_id=811312963]
+transform = Transform3D(0.646004, 0, 0, 0, -2.823773e-08, -0.64600414, 0, 0.64600396, -2.8237737e-08, -3.2170427, 0.7349256, -7.535037)
+mesh = SubResource("ArrayMesh_4y5bv")
+
+[node name="Plywood_017" type="MeshInstance3D" parent="SubViewport/departamento" unique_id=127920665]
+transform = Transform3D(0.646004, 0, 0, 0, -2.823773e-08, -0.64600414, 0, 0.64600396, -2.8237737e-08, -5.1983013, 0.7349256, -7.535037)
+mesh = SubResource("ArrayMesh_4y5bv")
+
+[node name="Plywood_018" type="MeshInstance3D" parent="SubViewport/departamento" unique_id=994569057]
+transform = Transform3D(0.646004, 0, 0, 0, -2.823773e-08, -0.64600414, 0, 0.64600396, -2.8237737e-08, -7.170271, 0.7349256, -7.535037)
+mesh = SubResource("ArrayMesh_4y5bv")
+
+[node name="Plywood_019" type="MeshInstance3D" parent="SubViewport/departamento" unique_id=988467771]
+transform = Transform3D(0.646004, 0, 0, 0, -2.823773e-08, -0.64600414, 0, 0.64600396, -2.8237737e-08, -9.1744375, 0.7349256, -7.535037)
+mesh = SubResource("ArrayMesh_4y5bv")
+
+[node name="Plywood_020" type="MeshInstance3D" parent="SubViewport/departamento" unique_id=1239647600]
+transform = Transform3D(0.646004, 0, 0, 0, -2.823773e-08, -0.64600414, 0, 0.64600396, -2.8237737e-08, -11.155697, 0.7349256, -7.535037)
+mesh = SubResource("ArrayMesh_4y5bv")
+
+[node name="Plywood_021" type="MeshInstance3D" parent="SubViewport/departamento" unique_id=697050449]
+transform = Transform3D(0.646004, 0, 0, 0, -2.823773e-08, -0.64600414, 0, 0.64600396, -2.8237737e-08, -13.127666, 0.7349256, -7.535037)
+mesh = SubResource("ArrayMesh_4y5bv")
+
+[node name="Plywood_025" type="MeshInstance3D" parent="SubViewport/departamento" unique_id=718379506]
+transform = Transform3D(0.646004, 0, 0, 0, -2.823773e-08, -0.64600414, 0, 0.64600396, -2.8237737e-08, 10.684231, 1.9721328, -7.529806)
+mesh = SubResource("ArrayMesh_4y5bv")
+
+[node name="Plywood_026" type="MeshInstance3D" parent="SubViewport/departamento" unique_id=534988421]
+transform = Transform3D(0.646004, 0, 0, 0, -2.823773e-08, -0.64600414, 0, 0.64600396, -2.8237737e-08, 8.689523, 1.9721328, -7.535037)
+mesh = SubResource("ArrayMesh_4y5bv")
+
+[node name="Plywood_027" type="MeshInstance3D" parent="SubViewport/departamento" unique_id=1276142734]
+transform = Transform3D(0.646004, 0, 0, 0, -2.823773e-08, -0.64600414, 0, 0.64600396, -2.8237737e-08, 6.7075453, 1.9721328, -7.535037)
+mesh = SubResource("ArrayMesh_4y5bv")
+
+[node name="Plywood_028" type="MeshInstance3D" parent="SubViewport/departamento" unique_id=913711446]
+transform = Transform3D(0.646004, 0, 0, 0, -2.823773e-08, -0.64600414, 0, 0.64600396, -2.8237737e-08, 4.726287, 1.9721328, -7.535037)
+mesh = SubResource("ArrayMesh_4y5bv")
+
+[node name="Plywood_029" type="MeshInstance3D" parent="SubViewport/departamento" unique_id=1278814889]
+transform = Transform3D(0.646004, 0, 0, 0, -2.823773e-08, -0.64600414, 0, 0.64600396, -2.8237737e-08, 2.7543168, 1.9721328, -7.535037)
+mesh = SubResource("ArrayMesh_4y5bv")
+
+[node name="Plywood_030" type="MeshInstance3D" parent="SubViewport/departamento" unique_id=1020041440]
+transform = Transform3D(0.646004, 0, 0, 0, -2.823773e-08, -0.64600414, 0, 0.64600396, -2.8237737e-08, 0.75964284, 1.9721328, -7.529806)
+mesh = SubResource("ArrayMesh_4y5bv")
+
+[node name="Plywood_031" type="MeshInstance3D" parent="SubViewport/departamento" unique_id=1133768911]
+transform = Transform3D(0.646004, 0, 0, 0, -2.823773e-08, -0.64600414, 0, 0.64600396, -2.8237737e-08, -1.2350652, 1.9721328, -7.535037)
+mesh = SubResource("ArrayMesh_4y5bv")
+
+[node name="Plywood_032" type="MeshInstance3D" parent="SubViewport/departamento" unique_id=1009379745]
+transform = Transform3D(0.646004, 0, 0, 0, -2.823773e-08, -0.64600414, 0, 0.64600396, -2.8237737e-08, -3.2170427, 1.9721328, -7.535037)
+mesh = SubResource("ArrayMesh_4y5bv")
+
+[node name="Plywood_033" type="MeshInstance3D" parent="SubViewport/departamento" unique_id=896635686]
+transform = Transform3D(0.646004, 0, 0, 0, -2.823773e-08, -0.64600414, 0, 0.64600396, -2.8237737e-08, -5.1983013, 1.9721328, -7.535037)
+mesh = SubResource("ArrayMesh_4y5bv")
+
+[node name="Plywood_034" type="MeshInstance3D" parent="SubViewport/departamento" unique_id=880669496]
+transform = Transform3D(0.646004, 0, 0, 0, -2.823773e-08, -0.64600414, 0, 0.64600396, -2.8237737e-08, -7.170271, 1.9721328, -7.535037)
+mesh = SubResource("ArrayMesh_4y5bv")
+
+[node name="Plywood_035" type="MeshInstance3D" parent="SubViewport/departamento" unique_id=1582772148]
+transform = Transform3D(0.646004, 0, 0, 0, -2.823773e-08, -0.64600414, 0, 0.64600396, -2.8237737e-08, -9.1744375, 1.9721328, -7.535037)
+mesh = SubResource("ArrayMesh_4y5bv")
+
+[node name="Plywood_036" type="MeshInstance3D" parent="SubViewport/departamento" unique_id=101047578]
+transform = Transform3D(0.646004, 0, 0, 0, -2.823773e-08, -0.64600414, 0, 0.64600396, -2.8237737e-08, -11.155697, 1.9721328, -7.535037)
+mesh = SubResource("ArrayMesh_4y5bv")
+
+[node name="Plywood_037" type="MeshInstance3D" parent="SubViewport/departamento" unique_id=770252434]
+transform = Transform3D(0.646004, 0, 0, 0, -2.823773e-08, -0.64600414, 0, 0.64600396, -2.8237737e-08, -13.127666, 1.9721328, -7.535037)
 mesh = SubResource("ArrayMesh_4y5bv")
 
 [node name="Plywood_006" type="MeshInstance3D" parent="SubViewport/departamento" unique_id=145247305]
@@ -523,7 +678,7 @@ transform = Transform3D(0.01591548, 0.64387906, 0.04987523, -0.0012719452, 0.049
 mesh = SubResource("ArrayMesh_4y5bv")
 
 [node name="Table_S_011" type="MeshInstance3D" parent="SubViewport/departamento" unique_id=54057794]
-transform = Transform3D(0.33886176, -0.6445261, 0.017482417, -4.3415216e-08, -0.019749843, -0.72811866, 0.6447632, 0.33873716, -0.009188109, 2.545564, 0.36100388, 2.0240977)
+transform = Transform3D(0.33886176, -0.6445261, 0.017482417, -4.3415216e-08, -0.019749843, -0.72811866, 0.6447632, 0.33873716, -0.009188109, 1.9743748, 0.36100388, 2.0240977)
 mesh = SubResource("ArrayMesh_5voty")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="SubViewport/departamento/Table_S_011" unique_id=1095387564]
@@ -533,7 +688,7 @@ transform = Transform3D(0.9999999, 4.172325e-07, -9.872019e-08, 2.9802322e-08, 0
 shape = SubResource("BoxShape3D_pm655")
 
 [node name="Chair_S_033" type="MeshInstance3D" parent="SubViewport/departamento" unique_id=710143383]
-transform = Transform3D(0.72838646, 0, 0, 0, 0.72838646, 0, 0, 0, 0.72838646, 4.973442, 0.57281864, -3.8812027)
+transform = Transform3D(0.72838646, 0, 0, 0, 0.72838646, 0, 0, 0, 0.72838646, 3.0538352, 0.57281864, -4.288575)
 mesh = SubResource("ArrayMesh_o4pep")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="SubViewport/departamento/Chair_S_033" unique_id=373064646]
@@ -546,6 +701,12 @@ shape = SubResource("BoxShape3D_tk644")
 transform = Transform3D(-0.18226245, 0, -1.1617723, 0, 1.1759821, 0, 1.1617723, 0, -0.18226245, 5.4264584, 0.59281397, 2.3651242)
 mesh = SubResource("ArrayMesh_4dkt1")
 
+[node name="StaticBody3D" type="StaticBody3D" parent="SubViewport/departamento/Table_S_01_003" unique_id=1052694044]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewport/departamento/Table_S_01_003/StaticBody3D" unique_id=133764449]
+transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, -0.12400937, -0.0985719, -0.012784004)
+shape = SubResource("BoxShape3D_nb8s4")
+
 [node name="chalkboard_002" type="MeshInstance3D" parent="SubViewport/departamento" unique_id=1994390822]
 transform = Transform3D(2.4065208, -0.64514166, 0.0027495553, 0.6451468, 2.4064806, -0.013984444, 0.00096536195, 0.014219453, 2.4914565, -0.3706913, 0.82422113, -2.7784672)
 mesh = SubResource("ArrayMesh_tdf6w")
@@ -557,7 +718,7 @@ transform = Transform3D(1, -5.365473e-08, 2.4127075e-08, 6.3796506e-09, 0.999999
 shape = SubResource("BoxShape3D_goqap")
 
 [node name="Table_S_01_004" type="MeshInstance3D" parent="SubViewport/departamento" unique_id=569772043]
-transform = Transform3D(0.85635036, 1.3131027e-07, -0.8059766, -1.3131027e-07, -1.1759822, -3.3110902e-07, -0.8059766, 3.3110902e-07, -0.85635036, 2.0378602, 0.35130477, 0.5204697)
+transform = Transform3D(1.1759822, 0, 0, 0, 1.1759822, 0, 0, 0, 1.1759822, 1.3839169, 0.6358106, -1.6263402)
 mesh = SubResource("ArrayMesh_ain16")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="SubViewport/departamento/Table_S_01_004" unique_id=292257651]
@@ -593,7 +754,137 @@ mesh = SubResource("ArrayMesh_8k4l3")
 [node name="StaticBody3D" type="StaticBody3D" parent="SubViewport/departamento/Chair_S_034" unique_id=1329299594]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewport/departamento/Chair_S_034/StaticBody3D" unique_id=1755504290]
-transform = Transform3D(1, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1, 0.0015106201, 0.041992188, 0.0787878)
+transform = Transform3D(1, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1, 0.004383564, -0.04296875, -0.0031061172)
+shape = SubResource("BoxShape3D_yh6rx")
+
+[node name="Chair_S_041" type="MeshInstance3D" parent="SubViewport/departamento" unique_id=133276888]
+transform = Transform3D(-0.35706228, 0, -0.63486487, 0, 0.72838646, 0, 0.63486487, 0, -0.35706228, 1.120034, 0.5643544, 1.4133744)
+mesh = SubResource("ArrayMesh_8k4l3")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="SubViewport/departamento/Chair_S_041" unique_id=250267932]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewport/departamento/Chair_S_041/StaticBody3D" unique_id=1051510446]
+transform = Transform3D(1, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1, 0.004383564, -0.04296875, -0.0031061172)
+shape = SubResource("BoxShape3D_yh6rx")
+
+[node name="Chair_S_035" type="MeshInstance3D" parent="SubViewport/departamento" unique_id=1345481119]
+transform = Transform3D(0.72838646, 0, 0, 0, 0.72838646, 0, 0, 0, 0.72838646, -8.996286, 0.57281864, -4.288575)
+mesh = SubResource("ArrayMesh_o4pep")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="SubViewport/departamento/Chair_S_035" unique_id=1396360902]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewport/departamento/Chair_S_035/StaticBody3D" unique_id=903191560]
+transform = Transform3D(0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0.007858753, -0.06445289, 0.107666016)
+shape = SubResource("BoxShape3D_tk644")
+
+[node name="Table_S_01_006" type="MeshInstance3D" parent="SubViewport/departamento" unique_id=378924696]
+transform = Transform3D(-0.18226245, 0, -1.1617723, 0, 1.1759821, 0, 1.1617723, 0, -0.18226245, -6.623663, 0.59281397, 2.3651242)
+mesh = SubResource("ArrayMesh_4dkt1")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="SubViewport/departamento/Table_S_01_006" unique_id=1849463203]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewport/departamento/Table_S_01_006/StaticBody3D" unique_id=165092576]
+transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, -0.12400937, -0.0985719, -0.012784004)
+shape = SubResource("BoxShape3D_nb8s4")
+
+[node name="Table_S_01_007" type="MeshInstance3D" parent="SubViewport/departamento" unique_id=846639458]
+transform = Transform3D(0.98850614, 0, 0.6370162, 0, 1.1759821, 0, -0.6370162, 0, 0.98850614, -8.727016, 0.6358106, -0.74935704)
+mesh = SubResource("ArrayMesh_ain16")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="SubViewport/departamento/Table_S_01_007" unique_id=899646880]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewport/departamento/Table_S_01_007/StaticBody3D" unique_id=441497543]
+transform = Transform3D(0.99999976, -1.946887e-12, 2.9802322e-08, 1.4210855e-14, 0.9999999, 9.947598e-14, -2.9802322e-08, -3.4390268e-12, 0.99999976, -0.1252445, 1.7881393e-07, -0.00714159)
+shape = SubResource("BoxShape3D_exddg")
+
+[node name="Table_S_01_008" type="MeshInstance3D" parent="SubViewport/departamento" unique_id=1039246726]
+transform = Transform3D(0.85635036, 1.3131027e-07, -0.8059766, -1.3131027e-07, -1.1759822, -3.3110902e-07, -0.8059766, 3.3110902e-07, -0.85635036, -1.7497625, 0.35130453, 1.1912466)
+mesh = SubResource("ArrayMesh_ain16")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="SubViewport/departamento/Table_S_01_008" unique_id=89996220]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewport/departamento/Table_S_01_008/StaticBody3D" unique_id=343478133]
+transform = Transform3D(0.99999976, -2.4584779e-12, 2.9802322e-08, 1.4210855e-14, 0.9999999, 9.947598e-14, -2.9802322e-08, -3.9790393e-12, 0.99999976, -0.09161234, -2.0861626e-07, -0.009183407)
+shape = SubResource("BoxShape3D_obudo")
+
+[node name="Table_S_01_010" type="MeshInstance3D" parent="SubViewport/departamento" unique_id=1155576906]
+transform = Transform3D(-0.6719334, -1.9670817e-07, 0.96511114, -1.3131027e-07, -1.1759821, -3.3110902e-07, 0.96511114, -2.969537e-07, 0.6719334, -2.6327658, 0.35130453, -3.9212518)
+mesh = SubResource("ArrayMesh_ain16")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="SubViewport/departamento/Table_S_01_010" unique_id=1975611869]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewport/departamento/Table_S_01_010/StaticBody3D" unique_id=559764850]
+transform = Transform3D(0.99999976, -2.4584779e-12, 2.9802322e-08, 1.4210855e-14, 0.9999999, 9.947598e-14, -2.9802322e-08, -3.9790393e-12, 0.99999976, -0.09161234, -2.0861626e-07, -0.009183407)
+shape = SubResource("BoxShape3D_obudo")
+
+[node name="Table_S_01_009" type="MeshInstance3D" parent="SubViewport/departamento" unique_id=877879818]
+transform = Transform3D(0.0904187, -3.4022503e-07, 1.172501, -1.3131027e-07, -1.1759821, -3.3110902e-07, 1.172501, -1.0546334e-07, -0.0904187, -10.455562, 0.35130453, 0.71440065)
+mesh = SubResource("ArrayMesh_ain16")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="SubViewport/departamento/Table_S_01_009" unique_id=749718602]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewport/departamento/Table_S_01_009/StaticBody3D" unique_id=1280516482]
+transform = Transform3D(0.99999976, -2.4584779e-12, 2.9802322e-08, 1.4210855e-14, 0.9999999, 9.947598e-14, -2.9802322e-08, -3.9790393e-12, 0.99999976, -0.09161234, -2.0861626e-07, -0.009183407)
+shape = SubResource("BoxShape3D_obudo")
+
+[node name="Table_S_01_011" type="MeshInstance3D" parent="SubViewport/departamento" unique_id=564599956]
+transform = Transform3D(0.85635036, 1.3131027e-07, -0.8059766, -1.3131027e-07, -1.1759822, -3.3110902e-07, -0.8059766, 3.3110902e-07, -0.85635036, -11.899894, 0.35130453, -0.36374176)
+mesh = SubResource("ArrayMesh_ain16")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="SubViewport/departamento/Table_S_01_011" unique_id=317983012]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewport/departamento/Table_S_01_011/StaticBody3D" unique_id=785634632]
+transform = Transform3D(0.99999976, -2.4584779e-12, 2.9802322e-08, 1.4210855e-14, 0.9999999, 9.947598e-14, -2.9802322e-08, -3.9790393e-12, 0.99999976, -0.09161234, -2.0861626e-07, -0.009183407)
+shape = SubResource("BoxShape3D_obudo")
+
+[node name="Chair_S_036" type="MeshInstance3D" parent="SubViewport/departamento" unique_id=363290420]
+transform = Transform3D(-0.35706228, 0, -0.63486487, 0, 0.72838646, 0, 0.63486487, 0, -0.35706228, -5.5763645, 0.5643544, 1.4133744)
+mesh = SubResource("ArrayMesh_8k4l3")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="SubViewport/departamento/Chair_S_036" unique_id=1012929246]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewport/departamento/Chair_S_036/StaticBody3D" unique_id=1923218396]
+transform = Transform3D(1, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1, 0.004383564, -0.04296875, -0.0031061172)
+shape = SubResource("BoxShape3D_yh6rx")
+
+[node name="Chair_S_038" type="MeshInstance3D" parent="SubViewport/departamento" unique_id=1764100909]
+transform = Transform3D(-0.35706228, 0, -0.63486487, 0, 0.72838646, 0, 0.63486487, 0, -0.35706228, -5.159834, 0.5643544, -4.3182197)
+mesh = SubResource("ArrayMesh_8k4l3")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="SubViewport/departamento/Chair_S_038" unique_id=1990038404]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewport/departamento/Chair_S_038/StaticBody3D" unique_id=1785050478]
+transform = Transform3D(1, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1, 0.004383564, -0.04296875, -0.0031061172)
+shape = SubResource("BoxShape3D_yh6rx")
+
+[node name="Chair_S_037" type="MeshInstance3D" parent="SubViewport/departamento" unique_id=670855052]
+transform = Transform3D(-0.54378057, 0, 0.48461288, 0, 0.72838646, 0, -0.48461288, 0, -0.54378057, -9.422216, 0.5643544, 1.2635208)
+mesh = SubResource("ArrayMesh_8k4l3")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="SubViewport/departamento/Chair_S_037" unique_id=77296055]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewport/departamento/Chair_S_037/StaticBody3D" unique_id=804923072]
+transform = Transform3D(1, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1, 0.004383564, -0.04296875, -0.0031061172)
+shape = SubResource("BoxShape3D_yh6rx")
+
+[node name="Chair_S_040" type="MeshInstance3D" parent="SubViewport/departamento" unique_id=31921774]
+transform = Transform3D(0.68107, 0, -0.25824547, 0, 0.7283865, 0, 0.25824547, 0, 0.68107, -9.422216, 0.5643544, 2.0309238)
+mesh = SubResource("ArrayMesh_8k4l3")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="SubViewport/departamento/Chair_S_040" unique_id=985673535]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewport/departamento/Chair_S_040/StaticBody3D" unique_id=1303893473]
+transform = Transform3D(1, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1, 0.004383564, -0.04296875, -0.0031061172)
+shape = SubResource("BoxShape3D_yh6rx")
+
+[node name="Chair_S_039" type="MeshInstance3D" parent="SubViewport/departamento" unique_id=1964471078]
+transform = Transform3D(-0.54378057, 0, 0.48461288, 0, 0.72838646, 0, -0.48461288, 0, -0.54378057, -7.7462053, 0.5643544, -4.4771357)
+mesh = SubResource("ArrayMesh_8k4l3")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="SubViewport/departamento/Chair_S_039" unique_id=178991284]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewport/departamento/Chair_S_039/StaticBody3D" unique_id=361680115]
+transform = Transform3D(1, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1, 0.004383564, -0.04296875, -0.0031061172)
 shape = SubResource("BoxShape3D_yh6rx")
 
 [node name="collision" type="Node3D" parent="SubViewport" unique_id=372674698]
@@ -601,23 +892,42 @@ shape = SubResource("BoxShape3D_yh6rx")
 [node name="paredes e chao" type="StaticBody3D" parent="SubViewport/collision" unique_id=1341680314]
 
 [node name="1" type="CollisionShape3D" parent="SubViewport/collision/paredes e chao" unique_id=488402749]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6490693, -0.256692, -2.2896729)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7975631, -0.256692, -2.2896729)
 shape = SubResource("BoxShape3D_53kwp")
 
 [node name="2" type="CollisionShape3D" parent="SubViewport/collision/paredes e chao" unique_id=593166507]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.76966643, 2.074699, -2.3162537)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.76966643, 2.074699, -1.3287506)
+shape = SubResource("BoxShape3D_pu3ay")
+
+[node name="5" type="CollisionShape3D" parent="SubViewport/collision/paredes e chao" unique_id=1267650885]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.953741, 2.074699, -2.3162537)
 shape = SubResource("BoxShape3D_s6yti")
 
 [node name="3" type="CollisionShape3D" parent="SubViewport/collision/paredes e chao" unique_id=353134442]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.582414, 2.074699, -2.3162537)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.543839, 2.074699, -2.3162537)
 shape = SubResource("BoxShape3D_s6yti")
 
 [node name="4" type="CollisionShape3D" parent="SubViewport/collision/paredes e chao" unique_id=225303915]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.780901, 2.1123023, -5.551773)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.83805084, 2.1123023, -5.4008026)
+shape = SubResource("BoxShape3D_e0yat")
+
+[node name="7" type="CollisionShape3D" parent="SubViewport/collision/paredes e chao" unique_id=1777356429]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.319607, 2.1123023, -5.4008026)
+shape = SubResource("BoxShape3D_8fr0n")
+
+[node name="6" type="CollisionShape3D" parent="SubViewport/collision/paredes e chao" unique_id=559163662]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6871376, 2.1123023, 2.7955542)
+shape = SubResource("BoxShape3D_xwxo3")
+
+[node name="8" type="CollisionShape3D" parent="SubViewport/collision/paredes e chao" unique_id=1925252254]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6871376, 2.1123023, -7.6429367)
 shape = SubResource("BoxShape3D_xwxo3")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="SubViewport" unique_id=250944342]
 environment = SubResource("Environment_5klnd")
+
+[node name="Player" parent="SubViewport" unique_id=517306222 instance=ExtResource("10_lksgo")]
+transform = Transform3D(-0.8002402, 0, 0.5996796, 0, 1, 0, -0.5996796, 0, -0.8002402, -5.922405, 0.043144643, -2.153968)
 
 [node name="Lights" type="Node3D" parent="SubViewport" unique_id=1002482278]
 
@@ -628,23 +938,28 @@ omni_range = 15.464676
 omni_attenuation = 1.857
 
 [node name="2" type="OmniLight3D" parent="SubViewport/Lights" unique_id=614045178]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.516602, 2.0186174, 0.15042686)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.516602, 2.0186174, -0.79365826)
 light_color = Color(0.99516815, 1, 0.80051, 1)
-omni_range = 15.464676
+omni_range = 4.125
+omni_attenuation = 1.039
 
-[node name="Player" parent="SubViewport" unique_id=517306222 instance=ExtResource("10_lksgo")]
-transform = Transform3D(-1.0403122, 0, 0.77958345, 0, 1.3000001, 0, -0.77958345, 0, -1.0403122, 10.467644, 0.043144643, -3.162981)
+[node name="3" type="OmniLight3D" parent="SubViewport/Lights" unique_id=1630450410]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.546342, 2.0186174, -4.578994)
+light_color = Color(0.99516815, 1, 0.80051, 1)
+omni_range = 3.571
+omni_attenuation = 0.769
 
-[node name="ReCamera" parent="SubViewport" unique_id=1567000545 instance=ExtResource("11_s6yti")]
-transform = Transform3D(0.60652, -0.10324005, 0.7883369, -0.0042098686, 0.99110264, 0.13303305, -0.795057, -0.08400603, 0.6006889, 11.095776, 2.4492447, 1.6536403)
+[node name="4" type="OmniLight3D" parent="SubViewport/Lights" unique_id=1067072137]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4471655, 2.0186174, -6.6663857)
+light_color = Color(0.99516815, 1, 0.80051, 1)
+omni_range = 3.0272872
+omni_attenuation = 0.769
 
-[node name="Trigger" parent="SubViewport/ReCamera" index="0" unique_id=1894283272]
-transform = Transform3D(-1, -1.814016e-08, 1.4990219e-07, 0, 0.9927573, 0.12013685, -1.509958e-07, 0.12013685, -0.9927573, 0, 0, 0)
-visible = false
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewport/ReCamera/Trigger" index="0" unique_id=1197402517]
-transform = Transform3D(1, -1.6164847e-13, 1.0516032e-12, -6.217249e-14, 0.99999636, -1.937151e-07, 0, 1.937151e-07, 0.99999636, -4.510882, 2.7889116, 2.7930105)
-shape = SubResource("BoxShape3D_lksgo")
+[node name="5" type="OmniLight3D" parent="SubViewport/Lights" unique_id=56912806]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3056498, 2.0186174, -6.6663857)
+light_color = Color(0.99516815, 1, 0.80051, 1)
+omni_range = 3.0272872
+omni_attenuation = 0.769
 
 [node name="Inimigos" type="Node3D" parent="SubViewport" unique_id=1350905418]
 
@@ -658,8 +973,8 @@ jump_velocity = 3.0
 max_health = 3
 
 [node name="Enemy4" parent="SubViewport/Inimigos" unique_id=1326604064 instance=ExtResource("12_lksgo")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3110037, 0.7839303, -1.2836301)
-detection_range = 5.0
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3343718, 0.7839303, -0.9861715)
+detection_range = 7.0
 hop_speed = 3.0
 jump_velocity = 2.0
 
@@ -670,7 +985,7 @@ max_health = 5
 transform = Transform3D(0.65, 0, 0, 0, 0.65, 0, 0, 0, 0.65, 4.00524, 0.7839303, 1.1310785)
 collision_layer = 8
 script = ExtResource("13_h60qv")
-detection_range = 5.0
+detection_range = 8.0
 hop_speed = 2.0
 jump_velocity = 3.0
 
@@ -767,7 +1082,7 @@ gravity = Vector3(0, 0, 0)
 initial_velocity_max = 2.0
 
 [node name="Enemy5" type="CharacterBody3D" parent="SubViewport/Inimigos" unique_id=232485525]
-transform = Transform3D(0.415, 0, 0, 0, 0.415, 0, 0, 0, 0.415, 5.3784685, 0.7839303, -0.8581773)
+transform = Transform3D(0.415, 0, 0, 0, 0.415, 0, 0, 0, 0.415, 6.743755, 0.7839303, -1.3419226)
 collision_layer = 8
 script = ExtResource("13_h60qv")
 detection_range = 5.0
@@ -816,6 +1131,102 @@ direction = Vector3(0, 0, 0)
 gravity = Vector3(0, 0, 0)
 initial_velocity_max = 2.0
 
-[editable path="SubViewport/ReCamera"]
+[node name="CaixaInteractable" parent="SubViewport" unique_id=1737776620 instance=ExtResource("16_pu3ay")]
+transform = Transform3D(-0.05389621, 0, 0.99854654, 0, 1, 0, -0.99854654, 0, -0.05389621, 1.2354311, 0.9746585, -1.5527897)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="SubViewport/CaixaInteractable" unique_id=960611625]
+transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0.2161709, 0)
+light_color = Color(0.57266915, 1.1792034e-06, 3.3691526e-07, 1)
+omni_range = 0.7314388
+
+[node name="Cameras" type="Node3D" parent="SubViewport" unique_id=1248090430]
+
+[node name="ReCamera" parent="SubViewport/Cameras" unique_id=1567000545 instance=ExtResource("11_s6yti")]
+transform = Transform3D(0.60652006, -0.103240065, 0.7883368, -0.004209869, 0.9911027, 0.13303308, -0.79505706, -0.08400603, 0.60068905, 11.095776, 2.4492447, 1.6536403)
+
+[node name="Trigger" parent="SubViewport/Cameras/ReCamera" index="0" unique_id=1894283272]
+transform = Transform3D(-1, -1.814016e-08, 1.4990219e-07, 0, 0.9927573, 0.12013685, -1.509958e-07, 0.12013685, -0.9927573, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewport/Cameras/ReCamera/Trigger" index="0" unique_id=1197402517]
+transform = Transform3D(1, -1.6164847e-13, 1.0516032e-12, -6.217249e-14, 0.99999636, -1.937151e-07, 0, 1.937151e-07, 0.99999636, -8.420842, 0.42450744, 0.9233742)
+shape = SubResource("BoxShape3D_lksgo")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="SubViewport/Cameras/ReCamera/Trigger" index="1" unique_id=1380503261]
+transform = Transform3D(1, -1.6164847e-13, 1.0516032e-12, -6.217249e-14, 0.99999636, -1.937151e-07, 0, 1.937151e-07, 0.99999636, -8.9223, 0.35628617, 4.021802)
+shape = SubResource("BoxShape3D_ltpg6")
+
+[node name="CaixaCamera" parent="SubViewport/Cameras" unique_id=99923841 instance=ExtResource("11_s6yti")]
+transform = Transform3D(0.8707054, 0.0153114125, -0.4915666, 0.17048141, 0.9281453, 0.3308815, 0.46131146, -0.3719033, 0.8055307, 1.0374922, 2.4492447, 0.3205086)
+
+[node name="Trigger" parent="SubViewport/Cameras/CaixaCamera" index="0" unique_id=1894283272]
+transform = Transform3D(-1, -1.814016e-08, 1.4990219e-07, 0, 0.9927573, 0.12013685, -1.509958e-07, 0.12013685, -0.9927573, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewport/Cameras/CaixaCamera/Trigger" index="0" unique_id=2138996775]
+transform = Transform3D(1, -5.4534155e-13, 3.8369308e-12, -6.217249e-14, 1.0000048, 5.2154064e-07, 0, -5.2154064e-07, 1.0000048, -2.335245, 0.39078248, 2.0566788)
+shape = SubResource("BoxShape3D_cue48")
+
+[node name="ReCamera2" parent="SubViewport/Cameras" unique_id=1450110260 instance=ExtResource("11_s6yti")]
+transform = Transform3D(0.10631274, 0.20271555, -0.9734496, -0.017779369, 0.97922885, 0.20197733, 0.9941738, -0.004165441, 0.107708655, -12.450695, 1.7940626, -1.8385704)
+fov = 62.6
+
+[node name="Trigger" parent="SubViewport/Cameras/ReCamera2" index="0" unique_id=1894283272]
+transform = Transform3D(-1, -1.814016e-08, 1.4990219e-07, 0, 0.9927573, 0.12013685, -1.509958e-07, 0.12013685, -0.9927573, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewport/Cameras/ReCamera2/Trigger" index="0" unique_id=2088557114]
+transform = Transform3D(1, -4.8849813e-13, 3.3821834e-12, -6.217249e-14, 1.0000048, 5.2154064e-07, 0, -5.2154064e-07, 1.0000048, 7.502983, 1.2490294, 0.3801365)
+shape = SubResource("BoxShape3D_6jt72")
+
+[node name="ReCamera3" parent="SubViewport/Cameras" unique_id=1212032231 instance=ExtResource("11_s6yti")]
+transform = Transform3D(0.80299586, 0.1343445, -0.5806456, -0.01777937, 0.97922885, 0.20197734, 0.59571946, -0.15186344, 0.7887052, -12.663568, 1.7940626, -1.3463292)
+fov = 62.6
+
+[node name="Trigger" parent="SubViewport/Cameras/ReCamera3" index="0" unique_id=1894283272]
+transform = Transform3D(-1, -1.814016e-08, 1.4990219e-07, 0, 0.9927573, 0.12013685, -1.509958e-07, 0.12013685, -0.9927573, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewport/Cameras/ReCamera3/Trigger" index="0" unique_id=1393433842]
+transform = Transform3D(1, -7.744916e-13, 5.670131e-12, -6.217249e-14, 1.0000048, 5.2154064e-07, 0, -5.2154064e-07, 1.0000048, 11.708589, 0.83037573, 3.7089443)
+shape = SubResource("BoxShape3D_jinnm")
+
+[node name="ReCamera4" parent="SubViewport/Cameras" unique_id=290503932 instance=ExtResource("11_s6yti")]
+transform = Transform3D(0.014685105, 0.2022432, -0.9792252, -0.017779376, 0.97922885, 0.2019773, 0.9997341, 0.014443956, 0.017975835, -13.03954, 2.322316, -6.7699122)
+
+[node name="Trigger" parent="SubViewport/Cameras/ReCamera4" index="0" unique_id=1894283272]
+transform = Transform3D(-1, -1.814016e-08, 1.4990219e-07, 0, 0.9927573, 0.12013685, -1.509958e-07, 0.12013685, -0.9927573, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewport/Cameras/ReCamera4/Trigger" index="0" unique_id=821062749]
+transform = Transform3D(1, -1.6076029e-12, 1.2335022e-11, -6.217249e-14, 1.0000048, 5.2154064e-07, 0, -5.2154064e-07, 1.0000048, 0.84594834, 0.83037835, 7.1742997)
+shape = SubResource("BoxShape3D_4we6a")
+
+[node name="ReCamera5" parent="SubViewport/Cameras" unique_id=188294477 instance=ExtResource("11_s6yti")]
+transform = Transform3D(-0.6958954, -0.15716946, 0.7007334, -0.017779363, 0.97922873, 0.20197731, -0.7179231, 0.1280965, -0.6842352, 11.351578, 2.0683558, -6.8435197)
+
+[node name="Trigger" parent="SubViewport/Cameras/ReCamera5" index="0" unique_id=1894283272]
+transform = Transform3D(-1, -1.814016e-08, 1.4990219e-07, 0, 0.9927573, 0.12013685, -1.509958e-07, 0.12013685, -0.9927573, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewport/Cameras/ReCamera5/Trigger" index="0" unique_id=697341335]
+transform = Transform3D(1, -2.1547208e-12, 1.6711965e-11, -6.217249e-14, 1.0000048, 5.2154064e-07, 0, -5.2154064e-07, 1.0000048, -6.6090937, 0.07800746, 7.2675114)
+shape = SubResource("BoxShape3D_0ajd5")
+
+[node name="RevolverPickup" parent="." unique_id=1566345421 instance=ExtResource("17_rhag5")]
+transform = Transform3D(-0.32648987, -0.12514563, 0.015587707, -3.4466998e-09, 0.04326052, 0.3473162, -0.12611264, 0.32398635, -0.04035463, -8.5371, 0.9175403, -0.6205351)
+collision_layer = 16
+collision_mask = 0
+
+[node name="CollisionShape3D" parent="RevolverPickup" index="0" unique_id=281028891]
+transform = Transform3D(0.9999872, 0, 0, 2.9802322e-08, 1, 7.450581e-09, -8.1956387e-07, 2.0861626e-07, 0.99998724, 0.39207268, -0.3591714, 0.7204083)
+shape = SubResource("BoxShape3D_4xuup")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="RevolverPickup" unique_id=388069530]
+transform = Transform3D(2.8571427, 0, 1.0430813e-07, -5.9604645e-08, 2.8571422, 2.9802322e-08, -1.0430813e-07, 8.940697e-08, 2.8571427, 0.102220535, 0.48783207, 0.5251106)
+omni_range = 0.575
+omni_attenuation = -1.23
+
 [editable path="SubViewport/Inimigos/Enemy"]
 [editable path="SubViewport/Inimigos/Enemy4"]
+[editable path="SubViewport/Cameras/ReCamera"]
+[editable path="SubViewport/Cameras/CaixaCamera"]
+[editable path="SubViewport/Cameras/ReCamera2"]
+[editable path="SubViewport/Cameras/ReCamera3"]
+[editable path="SubViewport/Cameras/ReCamera4"]
+[editable path="SubViewport/Cameras/ReCamera5"]
+[editable path="RevolverPickup"]

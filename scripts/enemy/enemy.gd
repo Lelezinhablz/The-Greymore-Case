@@ -20,6 +20,7 @@ var _hop_timer := 0.0
 var _attack_timer := 0.0
 
 func _ready() -> void:
+	add_to_group("enemies")
 	player = get_tree().get_first_node_in_group("player") as Node3D
 	health_component.died.connect(queue_free)
 

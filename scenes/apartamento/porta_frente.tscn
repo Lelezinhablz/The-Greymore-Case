@@ -7,6 +7,8 @@ size = Vector3(1, 1.7805176, 1)
 
 [node name="PortaFrente" type="Area3D" unique_id=1226289392]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3476455, 1.0351224, -1.380595)
+collision_layer = 16
+collision_mask = 0
 script = ExtResource("1_t84qp")
 next_scene = "uid://hye1m35twn4w"
 prompt_text = "Sair"

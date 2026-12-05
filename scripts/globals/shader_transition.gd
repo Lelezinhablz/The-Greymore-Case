@@ -1,14 +1,15 @@
 extends Control
 
-@export var _persistent_foreground_scene : PackedScene = preload("res://scenes/persistent_foreground_scene.tscn")
-
 var _foreground_canvas : CanvasLayer
 var _foreground_scene : Control
 
 var _transition_effect : ColorRect
 var _transition_tween : Tween
 
+var _persistent_foreground_scene: PackedScene
+
 func _ready():
+	_persistent_foreground_scene = load("res://scenes/persistent_foreground_scene.tscn")
 	get_tree().scene_changed.connect(_scene_changed_callback)
 
 	_foreground_canvas = CanvasLayer.new()

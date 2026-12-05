@@ -11,6 +11,7 @@ enum ElevatorState { INACTIVE, READY, OPENING, DONE }
 @export var open_animation: StringName = &"open"
 @export var alert_sound: AudioStreamPlayer3D
 @export var give_item_after_animation := true   # false = entrega o item assim que interage
+@export var look_camera: Camera3D
 
 @export_group("Ativação")
 @export var start_active := false        # testar sem precisar do sinal
@@ -19,6 +20,8 @@ enum ElevatorState { INACTIVE, READY, OPENING, DONE }
 var state: ElevatorState = ElevatorState.INACTIVE
 
 func _ready() -> void:
+	add_to_group("service_elevator")
+	prompt_text = "Usar elevador de serviço"
 	prompt_text = "Usar elevador de serviço"
 	if reward_items.is_empty():
 		push_warning("ServiceElevator sem reward_items: " + str(get_path()))
@@ -79,3 +82,4 @@ func _give_reward() -> void:
 func _finish() -> void:
 	state = ElevatorState.DONE
 	opened.emit()
+	GameFlow.on_elevator_opened()

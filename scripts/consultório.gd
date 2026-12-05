@@ -9,5 +9,5 @@ func _ready() -> void:
 	await get_tree().create_timer(0.6).timeout
 	DialogueManager.show_dialogue_balloon(dialogue, start_title)
 	await DialogueManager.dialogue_ended
-	GameFlow.set_phase(GameFlow.Phase.VOLTOU)   # sem isso a ligação anne_2 nunca toca
+	GameFlow.set_phase(GameFlow.Phase.DEPARTAMENTO)
 	SceneTransition.change_scene(next_scene, psychedelic_before_next)

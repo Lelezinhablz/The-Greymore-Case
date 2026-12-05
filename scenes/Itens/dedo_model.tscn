@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bahbuqnbql4yx"]
+
+[ext_resource type="PackedScene" uid="uid://dfcgaefd4l25x" path="res://assets/objects/chavededo.glb" id="1_tjv4f"]
+
+[node name="chavededo" type="Node3D" unique_id=1951229423]
+
+[node name="chavededo" parent="." unique_id=1291594279 instance=ExtResource("1_tjv4f")]

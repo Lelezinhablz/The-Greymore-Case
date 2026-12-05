@@ -24,7 +24,10 @@
 [ext_resource type="Texture2D" uid="uid://bschp1s3sw1fs" path="res://assets/mapa/apartamento/sala_apartamento_mesa cozinha.png" id="12_jyku4"]
 [ext_resource type="Texture2D" uid="uid://chk4ynl3677vd" path="res://assets/mapa/apartamento/sala_apartamento_teto e detalhes sala.png" id="13_uk210"]
 [ext_resource type="PackedScene" uid="uid://dve55ghvelupr" path="res://assets/mapa/apartamento/escritorio com textura.glb" id="14_kues3"]
+[ext_resource type="Script" uid="uid://cn2mwpmhiq62a" path="res://scripts/globals/ItemResource.gd" id="25_43a6q"]
 [ext_resource type="Script" uid="uid://c47mikumro1wd" path="res://scripts/porta_frente.gd" id="25_hyvlb"]
+[ext_resource type="Resource" uid="uid://drudro7l8u46b" path="res://Resource/arquivos1.tres" id="26_dk6r7"]
+[ext_resource type="Resource" uid="uid://bbyh8ka1wyych" path="res://Resource/dedo.tres" id="27_ohcyu"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_p7clj"]
 shader = ExtResource("1_43a6q")
@@ -711,11 +714,15 @@ max_distance = 40.0
 [node name="Quadro" parent="SubViewport" unique_id=1803549538 instance=ExtResource("9_8i1c4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.186272, 4.0715613, -2.3470647)
 
-[node name="Elevator" parent="SubViewport" unique_id=1186216619 instance=ExtResource("10_cl42s")]
+[node name="Elevator" parent="SubViewport" unique_id=1186216619 node_paths=PackedStringArray("look_camera") instance=ExtResource("10_cl42s")]
 transform = Transform3D(-0.9999473, 0, 0.010272361, 0, 1, 0, -0.010272361, 0, -0.9999473, -12.612341, 1.8740971, 1.9103792)
+reward_items = Array[ExtResource("25_43a6q")]([ExtResource("26_dk6r7"), ExtResource("27_ohcyu")])
+look_camera = NodePath("../Cameras/CameraCorredor")
 
 [node name="PortaFrente" type="Area3D" parent="SubViewport" unique_id=1226289392]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5613327, 3.0928764, -7.5894265)
+collision_layer = 16
+collision_mask = 0
 script = ExtResource("25_hyvlb")
 next_scene = "uid://hye1m35twn4w"
 prompt_text = "Sair"

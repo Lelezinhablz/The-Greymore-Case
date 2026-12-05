@@ -6,7 +6,7 @@
 [node name="Consultório" type="Node" unique_id=1690386158]
 script = ExtResource("1_16p2g")
 dialogue = ExtResource("2_oj7d2")
-next_scene = "uid://b4ww2vfb08yxk"
+next_scene = "uid://bhtpiicjpke7v"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1877274894]
 layer = 0

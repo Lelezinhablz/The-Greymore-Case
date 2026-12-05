@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemResource" format=3 uid="uid://bbyh8ka1wyych"]
+
+[ext_resource type="PackedScene" uid="uid://brayphcvhlfas" path="res://assets/objects/dedo.glb" id="1_i3hdh"]
+[ext_resource type="Script" uid="uid://cn2mwpmhiq62a" path="res://scripts/globals/ItemResource.gd" id="2_m2pqb"]
+
+[resource]
+script = ExtResource("2_m2pqb")
+name = "Dedo decepado"
+description = "Era o dedo de alguém."
+scene_3d = ExtResource("1_i3hdh")
+equip_scene = ExtResource("1_i3hdh")
+metadata/_custom_type_script = "uid://cn2mwpmhiq62a"

@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("2_kf5ih")
 name = "Chave Dedo"
-description = "\"Chave dedo\""
+description = "Tem uma chave saindo desse dedo."
 scene_3d = ExtResource("1_36wto")
 equip_scene = ExtResource("1_36wto")
 metadata/_custom_type_script = "uid://cn2mwpmhiq62a"

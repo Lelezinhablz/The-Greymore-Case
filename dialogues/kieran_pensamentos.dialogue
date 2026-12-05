@@ -1,12 +1,13 @@
-~ start
-- KIERAN: Detetive Kieran Williams, quem fala? => continua
-- KIERAN: Alô, com quem falo? => continua
-- KIERAN: ... => continua
 
-#(no lugar do nome de quem está do outro lado da linha consta ”???”) 
-~ continua
-ANNE: Oi Kieran, é a Anne
-#(uma animação remove o shader e revela o retrato de Anne Solomon) 
+~ ouviu_elevador
+KIERAN: Esse barulho... veio do elevador de serviço.
+=> END
+
+~ chegou_dedo
+KIERAN: Os arquivos... e isso é um dedo?
+KIERAN: Anne, o que foi que você me mandou?
+=> END
+
 
 ~ ir_ao_quadro
 KIERAN: Preciso analisar o caso no quadro de pistas.

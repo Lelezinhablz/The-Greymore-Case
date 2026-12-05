@@ -28,6 +28,7 @@ DialogueUnlocks="*uid://c7j502kjetodr"
 GameFlow="*uid://cr7b56tjdox54"
 Sfx="*uid://b0tbewl2q3qnn"
 ShaderTransition="*uid://3gfpsyqesxx0"
+SceneTransition="*uid://b26tu75um0jf1"
 
 [dialogue_manager]
 
