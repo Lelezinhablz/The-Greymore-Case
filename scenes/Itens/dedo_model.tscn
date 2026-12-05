@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://bahbuqnbql4yx"]
 
-[ext_resource type="PackedScene" uid="uid://dfcgaefd4l25x" path="res://assets/objects/chavededo.glb" id="1_tjv4f"]
+[ext_resource type="PackedScene" uid="uid://brayphcvhlfas" path="res://assets/objects/dedo.glb" id="1_tjv4f"]
 
 [node name="chavededo" type="Node3D" unique_id=1951229423]
 
-[node name="chavededo" parent="." unique_id=1291594279 instance=ExtResource("1_tjv4f")]
+[node name="dedo" parent="." unique_id=1479618560 instance=ExtResource("1_tjv4f")]
+transform = Transform3D(1, 0, 0, 0, 0.011299326, 0.99993616, 0, -0.99993616, 0.011299326, 0, 0, 0)

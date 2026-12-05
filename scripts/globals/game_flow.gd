@@ -1,14 +1,15 @@
 extends Node
 
-enum Phase { LIGACAO_ANNE, EXPLORANDO, ELEVADOR, MONTANDO_QUADRO, INDO_AO_PSIQUIATRA, SESSAO, DEPARTAMENTO, VOLTOU }
+enum Phase { LIGACAO_ANNE, INDO_AO_PSIQUIATRA, SESSAO, DEPARTAMENTO, VOLTOU, ELEVADOR, MONTANDO_QUADRO }
 signal phase_changed(new_phase: Phase)
 signal call_requested(call_id: String)
 signal call_finished(call_id: String)
 
 const PENSAMENTOS := preload("res://dialogues/kieran_pensamentos.dialogue")
-const CHAVE_ITEM := preload("res://Resource/chavededo.tres")          # novo item (ver item 5)
-const APARTAMENTO_SCENE := "res://scenes/apartamento.tscn"            # <-- AJUSTE
-
+const CHAVE_ITEM := preload("res://Resource/chavededo.tres")
+const ARQUIVOS_ITEM := preload("res://Resource/arquivos1.tres")
+const DEDO_ITEM := preload("res://Resource/dedo.tres")
+const APARTAMENTO_SCENE := "res://scenes/apartamento/cena_apartamento.tscn"
 
 var pending_calls: Array[String] = []
 var phase: Phase = Phase.LIGACAO_ANNE
@@ -31,62 +32,48 @@ func request_call(call_id: String) -> void:
 
 func _on_call_finished(call_id: String) -> void:
 	call_finished.emit(call_id)
-	if call_id == "anne_1":
-		set_phase(Phase.EXPLORANDO)
-		await get_tree().create_timer(0.5).timeout
-		flags["pensou_quadro"] = true
-		await play_cutscene_dialogue(PENSAMENTOS, "ir_ao_quadro")
+	match call_id:
+		"anne_1":
+			set_phase(Phase.INDO_AO_PSIQUIATRA)
+			await get_tree().create_timer(0.5).timeout
+			await play_cutscene_dialogue(PENSAMENTOS, "hora_psiquiatra")
+		"anne_2":
+			set_phase(Phase.ELEVADOR)
+			await get_tree().create_timer(2.0).timeout
+			var elevator := get_tree().get_first_node_in_group("service_elevator") as ServiceElevator
+			if elevator:
+				elevator.activate()   # toca o alert_sound e libera a interação
 
-# ---------- 2) primeira vez que o jogador fecha o quadro ----------
-func on_board_viewed() -> void:
-	if phase != Phase.EXPLORANDO:
-		return
-	if not flags.get("pensou_quadro", false) or flags.get("alerta_elevador", false):
-		return
-	flags["alerta_elevador"] = true
-	await get_tree().create_timer(0.5).timeout
-	set_phase(Phase.ELEVADOR)
-	await _elevator_alert()
-
-func _elevator_alert() -> void:
-	var p := get_tree().get_first_node_in_group("player") as Player
-	var cs := p.state_machine.get_node("CutsceneState") as CutsceneState
-	p.state_machine.change_state(cs)
-
-	var elevator := get_tree().get_first_node_in_group("service_elevator") as ServiceElevator
-	var prev_cam := get_viewport().get_camera_3d()
-	if elevator:
-		elevator.activate()                       # toca o som e libera a interação
-		if elevator.look_camera:
-			elevator.look_camera.make_current()   # ele "olha" para o elevador
-	await get_tree().create_timer(2.0).timeout
-
-	DialogueManager.show_dialogue_balloon(PENSAMENTOS, "ouviu_elevador")
-	await DialogueManager.dialogue_ended
-
-	if is_instance_valid(prev_cam):
-		prev_cam.make_current()
-	cs.release()
-
-# ---------- 3) elevador terminou de abrir (chamado pelo ServiceElevator) ----------
+# ---------- elevador terminou de abrir (chamado pelo ServiceElevator) ----------
 func on_elevator_opened() -> void:
 	if phase != Phase.ELEVADOR:
 		return
 	set_phase(Phase.MONTANDO_QUADRO)
 	await get_tree().create_timer(0.5).timeout
-	await play_cutscene_dialogue(PENSAMENTOS, "chegou_dedo")
+	await play_cutscene_dialogue(PENSAMENTOS, "elevador_aberto")
+
+# chamadas pelo .dialogue (do GameFlow.dar_arquivos())
+func dar_arquivos() -> void:
+	InventoryManager.add_item(ARQUIVOS_ITEM)   # não-silencioso: toast + som
+
+func dar_dedo() -> void:
+	InventoryManager.add_item(DEDO_ITEM)
+
+# o PuzzleBoardUI ainda chama isso ao fechar; agora não faz nada
+func on_board_viewed() -> void:
+	pass
 
 # ---------- puzzles ----------
 func _on_puzzle_solved(id: String) -> void:
 	match id:
-		"caso_01":      # 4) quadro resolvido -> psiquiatra
+		"caso_01":      # quadro resolvido -> psiquiatra
 			if phase != Phase.MONTANDO_QUADRO:
 				return
 			await _wait_ui_closed()
 			await get_tree().create_timer(0.8).timeout
 			set_phase(Phase.INDO_AO_PSIQUIATRA)
-			await play_cutscene_dialogue(PENSAMENTOS, "hora_psiquiatra")
-		"tres_faces":   # 6) caixa resolvida -> volta ao apartamento
+			await play_cutscene_dialogue(PENSAMENTOS, "dor_de_cabeca")
+		"tres_faces":   # caixa resolvida -> volta ao apartamento
 			if phase != Phase.DEPARTAMENTO:
 				return
 			await _wait_ui_closed()
@@ -98,14 +85,12 @@ func _wait_ui_closed() -> void:
 	while NotebookManager.ui_open:
 		await get_tree().process_frame
 
-# ---------- 5) departamento: o dedo vira chave ----------
+# ---------- departamento: a caixa entrega a chave ----------
 func transformar_dedo() -> void:
 	if flags.get("dedo_virou_chave", false):
 		return
 	flags["dedo_virou_chave"] = true
-	InventoryManager.remover_item_por_nome("Dedo")
-	InventoryManager.add_item(CHAVE_ITEM, true)
-	ItemToast.show_message("O dedo se transformou em uma chave")
+	InventoryManager.add_item(CHAVE_ITEM)   # toast + som
 
 # ---------- cutscene ----------
 func play_cutscene_dialogue(res: DialogueResource, title: String) -> void:

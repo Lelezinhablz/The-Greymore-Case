@@ -57,6 +57,26 @@ func _physics_process(_delta):
 	if menu_open or player == null:
 		return
 
+func set_index(i: int) -> void:
+	if not menu_open or dialogue_active or i == menu_index:
+		return
+	menu_index = i
+	menu_index_changed.emit(menu_index)
+
+func choose(i: int) -> void:
+	if not menu_open or dialogue_active:
+		return
+	menu_index = i
+	menu_index_changed.emit(menu_index)
+	_confirm()
+
+func _confirm() -> void:
+	if current == null:
+		return
+	var finished: bool = current.perform_action(options[menu_index], self)
+	if finished:
+		close_menu()
+
 	for idx in range(nearby.size() - 1, -1, -1):
 		if not is_instance_valid(nearby[idx]):
 			nearby.remove_at(idx)
@@ -128,6 +148,7 @@ func handle_input():
 		menu_index = (menu_index - 1 + options.size()) % options.size()
 		menu_index_changed.emit(menu_index)
 	elif Input.is_action_just_pressed("ui_accept"):
+		_confirm()
 		var finished: bool = current.perform_action(options[menu_index], self)
 		if finished:
 			close_menu()

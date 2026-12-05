@@ -1,17 +1,21 @@
 ~ start
 KIERAN: Alô?
-ANNE: Como foi sua primeira sessão?
-KIERAN: Ah, Anne, como sabia que eu já tinha chegado em casa?
-ANNE: Fui eu quem marquei suas sessões, calculei que estaria de volta nesse horário.
-KIERAN: Me ligou somente para dizer que está de olho em mim?
-ANNE: Liguei para dizer que deveria checar seu elevador de serviço e deixar de ser tão cabeça dura.
-KIERAN: Você conseguiu os arquivos? Anne você é incrível! Qual o conteúdo deles?
+ANNE: É a Anne de novo…
+ANNE: Olha só, seu apartamento tem aqueles elevadores de serviço, não tem?
+KIERAN: Ah, tem sim.
+KIERAN: Só não faço ideia se aquela coisa velha funciona, por quê?
+ANNE: Pedi para o Johannes deixar umas coisinhas do caso em uma caixa, logo mais ele deve deixar.
+ANNE: Só faz valer a pena, ele não sabe o que tem na caixa então ficou fazendo graça. “Presente de namorados” foi o que ele disse.
+ANNE: Também espero que ele não abra.
+KIERAN: Não sei nem como te agradecer… de verdade. Quanto ao Johannes, fica calma.
+KIERAN: Ele é um bobão como um golden retriever, mas talvez seja por isso que ele é tão leal.
+ANNE: Enfim, preciso voltar ao trabalho. Boa sorte, e se tiver algo que queira me contar sobre o caso, não conte.
+KIERAN: Certo certo, novamente muito obrigado Anne, você é incrível.
 ANNE: Guarde seus elogios, se algo acontecer eu não tive nada haver com isso.
-ANNE: E você sabe que não tenho o mínimo interesse em saber detalhes do caso. Olhe por si mesmo, estão na caixa marrom.
+ANNE: Ah, eles vão estar em uma caixa marrom.
 - Obrigado Anne, não vou te incomodar mais.
 	ANNE: Não sei se acredito nisso.
-	=> END!
-- Se eu precisar de outra coisa eu te ligo. 
+	=> END
+- Se eu precisar de outra coisa eu te ligo.
 	ANNE: Nem pense nisso.
-	=> END!
-
+	=> END

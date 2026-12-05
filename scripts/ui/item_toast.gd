@@ -43,6 +43,7 @@ func _ready() -> void:
 	InventoryManager.item_added.connect(_on_item_added)
 
 func _on_item_added(item: ItemResource) -> void:
+	Sfx.play("item")
 	show_message("Item obtido: " + item.name)
 
 # Pode ser usado para qualquer aviso: ItemToast.show_message("texto")

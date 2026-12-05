@@ -8,6 +8,7 @@ const SOUNDS := {
 	"respiracao": preload("res://assets/audio/sfx/breathing tired.wav"),
 	"caneta": preload("res://assets/audio/sfx/canetando.wav"),
 	"zumbido": preload("res://assets/audio/sfx/zumbido.mp3"),
+	"item": preload("res://assets/audio/sfx/heal1.mp3"), #sonzinho de ganahr item
 }
 
 func _ready() -> void:

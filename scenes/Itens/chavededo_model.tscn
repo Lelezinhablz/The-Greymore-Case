@@ -5,3 +5,4 @@
 [node name="chavededo" type="Node3D" unique_id=1951229423]
 
 [node name="chavededo" parent="." unique_id=1291594279 instance=ExtResource("1_mb7lt")]
+transform = Transform3D(1, 0, 0, 0, 0.08220487, 0.99661547, 0, -0.99661547, 0.08220487, 0, 0, 0)

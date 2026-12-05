@@ -444,9 +444,6 @@ size = Vector3(11.300064, 7.6933594, 2.8157043)
 [sub_resource type="BoxShape3D" id="BoxShape3D_qjbku"]
 size = Vector3(2.1364746, 1, 8.241028)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_8tpnw"]
-size = Vector3(8.175903, 1, 5.80072)
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_8i1c4"]
 size = Vector3(2.0358734, 1.6157837, 1.6773047)
 
@@ -612,7 +609,6 @@ omni_range = 9.541703
 omni_attenuation = 0.884
 
 [node name="Cameras" type="Node3D" parent="SubViewport" unique_id=217819759]
-visible = false
 
 [node name="CameraSala" parent="SubViewport/Cameras" unique_id=1567000545 instance=ExtResource("3_ohcyu")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.464733, 3.5374162, 4.3823547)
@@ -671,18 +667,6 @@ shape = SubResource("BoxShape3D_5klnd")
 transform = Transform3D(1, 9.767357e-09, 6.302514e-10, -9.63444e-09, 0.9937228, -0.1117813, -1.7183197e-09, 0.1117813, 0.9937228, -10.271355, 0.16799343, -0.73513603)
 shape = SubResource("BoxShape3D_qjbku")
 
-[node name="CameraEscritorio2" parent="SubViewport/Cameras" unique_id=1743688997 instance=ExtResource("3_ohcyu")]
-transform = Transform3D(0.8257579, -0.1629065, 0.53998643, 0.015947314, 0.9637415, 0.26636067, -0.5637992, -0.2113381, 0.79841506, -20.728115, 4.197364, 2.4765477)
-current = true
-fov = 68.8
-
-[node name="Trigger" parent="SubViewport/Cameras/CameraEscritorio2" index="0" unique_id=1894283272]
-transform = Transform3D(-1, -1.0502697e-08, 8.678961e-08, 0, 0.9927574, 0.12013685, -8.742278e-08, 0.12013685, -0.9927574, -27.305887, 1.6515312, -2.3659732)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewport/Cameras/CameraEscritorio2/Trigger" index="0" unique_id=1685332967]
-transform = Transform3D(1, -2.7533531e-14, 3.5527137e-14, 1.9095836e-13, 0.9999964, 2.2351742e-07, -2.1316282e-14, -2.2351742e-07, 0.9999964, -4.3591805, 0.32289732, -0.8265674)
-shape = SubResource("BoxShape3D_8tpnw")
-
 [node name="Player" parent="SubViewport" unique_id=517306222 instance=ExtResource("2_dk6r7")]
 transform = Transform3D(-1.9542537, 0, -0.42531544, 0, 2, 0, 0.42531544, 0, -1.9542537, 1.1296141, 0, 8.512837)
 
@@ -716,8 +700,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.186272, 4.0715613, -2.347
 
 [node name="Elevator" parent="SubViewport" unique_id=1186216619 node_paths=PackedStringArray("look_camera") instance=ExtResource("10_cl42s")]
 transform = Transform3D(-0.9999473, 0, 0.010272361, 0, 1, 0, -0.010272361, 0, -0.9999473, -12.612341, 1.8740971, 1.9103792)
+collision_layer = 16
+collision_mask = 0
 reward_items = Array[ExtResource("25_43a6q")]([ExtResource("26_dk6r7"), ExtResource("27_ohcyu")])
 look_camera = NodePath("../Cameras/CameraCorredor")
+
+[node name="alert_sound" parent="SubViewport/Elevator" index="3" unique_id=965267383]
+volume_db = 10.0
+pitch_scale = 0.5
+max_distance = 30.0
 
 [node name="PortaFrente" type="Area3D" parent="SubViewport" unique_id=1226289392]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5613327, 3.0928764, -7.5894265)
@@ -736,4 +727,4 @@ shape = SubResource("BoxShape3D_t84qp")
 [editable path="SubViewport/Cameras/CameraCozinha"]
 [editable path="SubViewport/Cameras/CameraCorredor"]
 [editable path="SubViewport/Cameras/CameraEscritorio"]
-[editable path="SubViewport/Cameras/CameraEscritorio2"]
+[editable path="SubViewport/Elevator"]

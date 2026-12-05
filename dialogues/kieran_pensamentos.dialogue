@@ -1,20 +1,18 @@
-
-~ ouviu_elevador
-KIERAN: Esse barulho... veio do elevador de serviço.
-=> END
-
-~ chegou_dedo
-KIERAN: Os arquivos... e isso é um dedo?
-KIERAN: Anne, o que foi que você me mandou?
-=> END
-
-
-~ ir_ao_quadro
-KIERAN: Preciso analisar o caso no quadro de pistas.
-=> END
-
 ~ hora_psiquiatra
 KIERAN: Hora de ir ver o psiquiatra.
 => END
 
+~ elevador_aberto
+KIERAN: Anne, você é um anjo.
+do GameFlow.dar_arquivos()
+KIERAN: Mas…o que é isso?
+Algo pequeno está caído no fundo do elevador de serviço, é frio ao toque.
+KIERAN: Mas que diabos?!
+do GameFlow.dar_dedo()
+KIERAN: Bom, pelo menos parecia estar bem ao fundo do elevador, o Johannes não deve ter visto nada, eu acho.
+=> END
+
+~ dor_de_cabeca
+KIERAN: Cacete… Que dor de cabeça.
+KIERAN: Vou ver se aquele psiquiatra consegue me ajudar com algo, para ajudar a dormir que seja.
 => END
