@@ -16,3 +16,7 @@ KIERAN: Bom, pelo menos parecia estar bem ao fundo do elevador, o Johannes não 
 KIERAN: Cacete… Que dor de cabeça.
 KIERAN: Vou ver se aquele psiquiatra consegue me ajudar com algo, para ajudar a dormir que seja.
 => END
+
+~ ir_ao_quadro
+KIERAN: Preciso dar uma olhada no quadro.
+=> END

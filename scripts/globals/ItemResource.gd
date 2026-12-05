@@ -1,7 +1,7 @@
 extends Resource
 class_name ItemResource
 
-enum Type { KEY, CONSUMABLE, EQUIPMENT, AMMO }
+enum Type { KEY, CONSUMABLE, EQUIPMENT, AMMO, DOCUMENT }
 
 @export var name: String = ""
 @export var description: String = ""
@@ -12,6 +12,9 @@ enum Type { KEY, CONSUMABLE, EQUIPMENT, AMMO }
 @export_group("Uso")
 @export var type: Type = Type.KEY
 @export var heal_amount: int = 0           # CONSUMABLE
+
+@export_group("Documento")
+@export_multiline var document_text: String = ""   # BBCode, com [url=id_da_pista]
 
 @export_group("Equipamento")
 enum EquipKind { NONE, LIGHT, WEAPON_RANGED, WEAPON_MELEE }

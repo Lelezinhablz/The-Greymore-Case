@@ -3,6 +3,8 @@ extends CanvasLayer
 const UNLOCK_PREFIX := "unlock_"
 const UNLOCK_COLOR := Color(1.0, 0.85, 0.1) #corzinha desbloqueaer dialogo
 const TYPE_SPEED := 0.035
+const TYPE_SOUND := preload("res://assets/audio/sfx/teclas/typing4.wav")
+
 
 ## A basic dialogue balloon for use with Dialogue Manager.
 
@@ -18,6 +20,8 @@ var portraits := {
 	"???": preload("res://assets/portraits/interrogacao.png"),
 }
 
+
+@export var type_sound_every := 2 
 ## The dialogue resource
 @export var dialogue_resource: DialogueResource
 
@@ -39,6 +43,7 @@ var portraits := {
 ## A sound player for voice lines (if they exist).
 @onready var audio_stream_player: AudioStreamPlayer = %AudioStreamPlayer
 
+var _type_player: AudioStreamPlayer
 ## Temporary game states
 var temporary_game_states: Array = []
 
@@ -98,6 +103,11 @@ func _ready() -> void:
 	dialogue_label.meta_clicked.connect(_on_clue_clicked)
 	responses_menu.hide_failed_responses = true   # opção bloqueada fica escondida
 
+	_type_player = AudioStreamPlayer.new()
+	_type_player.stream = TYPE_SOUND
+	_type_player.volume_db = -8.0
+	add_child(_type_player)
+	dialogue_label.spoke.connect(_on_spoke)
 	# If the responses menu doesn't have a next action set, use this one
 	if responses_menu.next_action.is_empty():
 		responses_menu.next_action = next_action
@@ -109,7 +119,12 @@ func _ready() -> void:
 		if not is_instance_valid(dialogue_resource):
 			assert(false, DMConstants.get_error_message(DMConstants.ERR_MISSING_RESOURCE_FOR_AUTOSTART))
 		start()
-
+	
+func _on_spoke(letter: String, letter_index: int, _speed: float) -> void:
+	if letter.strip_edges() == "" or letter_index % type_sound_every != 0:
+		return   # sem som em espaços
+	_type_player.pitch_scale = randf_range(0.9, 1.1)
+	_type_player.play()
 
 func _exit_tree() -> void:
 	Input.mouse_mode = _prev_mouse_mode

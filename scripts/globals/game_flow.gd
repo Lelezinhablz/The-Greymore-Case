@@ -1,6 +1,6 @@
 extends Node
 
-enum Phase { LIGACAO_ANNE, INDO_AO_PSIQUIATRA, SESSAO, DEPARTAMENTO, VOLTOU, ELEVADOR, MONTANDO_QUADRO }
+enum Phase { LIGACAO_ANNE, EXPLORANDO, AGUARDANDO_ANNE2, ELEVADOR, MONTANDO_QUADRO, INDO_AO_PSIQUIATRA, SESSAO, DEPARTAMENTO, VOLTOU }
 signal phase_changed(new_phase: Phase)
 signal call_requested(call_id: String)
 signal call_finished(call_id: String)
@@ -34,15 +34,23 @@ func _on_call_finished(call_id: String) -> void:
 	call_finished.emit(call_id)
 	match call_id:
 		"anne_1":
-			set_phase(Phase.INDO_AO_PSIQUIATRA)
+			set_phase(Phase.EXPLORANDO)
 			await get_tree().create_timer(0.5).timeout
-			await play_cutscene_dialogue(PENSAMENTOS, "hora_psiquiatra")
+			await play_cutscene_dialogue(PENSAMENTOS, "ir_ao_quadro")
 		"anne_2":
 			set_phase(Phase.ELEVADOR)
 			await get_tree().create_timer(2.0).timeout
 			var elevator := get_tree().get_first_node_in_group("service_elevator") as ServiceElevator
 			if elevator:
 				elevator.activate()   # toca o alert_sound e libera a interação
+
+# ---------- quadro: ao fechar pela 1ª vez, o telefone toca ----------
+func on_board_viewed() -> void:
+	if phase != Phase.EXPLORANDO:
+		return
+	set_phase(Phase.AGUARDANDO_ANNE2)
+	await get_tree().create_timer(2.0).timeout
+	request_call("anne_2")
 
 # ---------- elevador terminou de abrir (chamado pelo ServiceElevator) ----------
 func on_elevator_opened() -> void:
@@ -58,10 +66,6 @@ func dar_arquivos() -> void:
 
 func dar_dedo() -> void:
 	InventoryManager.add_item(DEDO_ITEM)
-
-# o PuzzleBoardUI ainda chama isso ao fechar; agora não faz nada
-func on_board_viewed() -> void:
-	pass
 
 # ---------- puzzles ----------
 func _on_puzzle_solved(id: String) -> void:

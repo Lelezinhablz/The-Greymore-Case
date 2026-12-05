@@ -509,7 +509,7 @@ size = Vector3(3.6762695, 3.4980469, 7.5628967)
 size = Vector3(2.6230469, 1, 3.6758423)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_4we6a"]
-size = Vector3(24.348328, 1, 1.745884)
+size = Vector3(12.986496, 1, 1.745884)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_0ajd5"]
 size = Vector3(9.952515, 2.7114258, 1.3468018)
@@ -688,7 +688,7 @@ transform = Transform3D(0.9999999, 4.172325e-07, -9.872019e-08, 2.9802322e-08, 0
 shape = SubResource("BoxShape3D_pm655")
 
 [node name="Chair_S_033" type="MeshInstance3D" parent="SubViewport/departamento" unique_id=710143383]
-transform = Transform3D(0.72838646, 0, 0, 0, 0.72838646, 0, 0, 0, 0.72838646, 3.0538352, 0.57281864, -4.288575)
+transform = Transform3D(0.72838646, 0, 0, 0, 0.72838646, 0, 0, 0, 0.72838646, 1.5827725, 0.57281864, -5.0156784)
 mesh = SubResource("ArrayMesh_o4pep")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="SubViewport/departamento/Chair_S_033" unique_id=373064646]
@@ -950,7 +950,13 @@ omni_range = 3.571
 omni_attenuation = 0.769
 
 [node name="4" type="OmniLight3D" parent="SubViewport/Lights" unique_id=1067072137]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4471655, 2.0186174, -6.6663857)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.512021, 2.2636302, -6.6663857)
+light_color = Color(0.99516815, 1, 0.80051, 1)
+omni_range = 3.0272872
+omni_attenuation = 0.769
+
+[node name="6" type="OmniLight3D" parent="SubViewport/Lights" unique_id=2142544912]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4128733, 2.2636302, -6.6663857)
 light_color = Color(0.99516815, 1, 0.80051, 1)
 omni_range = 3.0272872
 omni_attenuation = 0.769
@@ -970,16 +976,17 @@ hop_speed = 2.0
 jump_velocity = 3.0
 
 [node name="HealthComponent" parent="SubViewport/Inimigos/Enemy" index="2" unique_id=1232339721]
-max_health = 3
+max_health = 10
 
 [node name="Enemy4" parent="SubViewport/Inimigos" unique_id=1326604064 instance=ExtResource("12_lksgo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3343718, 0.7839303, -0.9861715)
 detection_range = 7.0
 hop_speed = 3.0
 jump_velocity = 2.0
+damage = 6
 
 [node name="HealthComponent" parent="SubViewport/Inimigos/Enemy4" index="2" unique_id=1232339721]
-max_health = 5
+max_health = 10
 
 [node name="Enemy2" type="CharacterBody3D" parent="SubViewport/Inimigos" unique_id=1715659539]
 transform = Transform3D(0.65, 0, 0, 0, 0.65, 0, 0, 0, 0.65, 4.00524, 0.7839303, 1.1310785)
@@ -1194,11 +1201,11 @@ transform = Transform3D(0.014685105, 0.2022432, -0.9792252, -0.017779376, 0.9792
 transform = Transform3D(-1, -1.814016e-08, 1.4990219e-07, 0, 0.9927573, 0.12013685, -1.509958e-07, 0.12013685, -0.9927573, 0, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewport/Cameras/ReCamera4/Trigger" index="0" unique_id=821062749]
-transform = Transform3D(1, -1.6076029e-12, 1.2335022e-11, -6.217249e-14, 1.0000048, 5.2154064e-07, 0, -5.2154064e-07, 1.0000048, 0.84594834, 0.83037835, 7.1742997)
+transform = Transform3D(1, -1.8065549e-12, 1.3926638e-11, -6.217249e-14, 1.0000048, 5.2154064e-07, 0, -5.2154064e-07, 1.0000048, 6.526864, 0.83037835, 7.1743026)
 shape = SubResource("BoxShape3D_4we6a")
 
 [node name="ReCamera5" parent="SubViewport/Cameras" unique_id=188294477 instance=ExtResource("11_s6yti")]
-transform = Transform3D(-0.6958954, -0.15716946, 0.7007334, -0.017779363, 0.97922873, 0.20197731, -0.7179231, 0.1280965, -0.6842352, 11.351578, 2.0683558, -6.8435197)
+transform = Transform3D(-0.7875881, 0.25898412, -0.5591352, -0.13658598, 0.8114454, 0.5682435, 0.6008737, 0.5239119, -0.6037112, 2.6317737, 3.17401, -7.3409986)
 
 [node name="Trigger" parent="SubViewport/Cameras/ReCamera5" index="0" unique_id=1894283272]
 transform = Transform3D(-1, -1.814016e-08, 1.4990219e-07, 0, 0.9927573, 0.12013685, -1.509958e-07, 0.12013685, -0.9927573, 0, 0, 0)

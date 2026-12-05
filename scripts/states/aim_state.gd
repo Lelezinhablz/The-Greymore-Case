@@ -44,6 +44,7 @@ func _try_shoot() -> void:
 	if now - _last_shot_time < fire_cooldown:
 		return
 	_last_shot_time = now
+	Sfx.play("tiro").pitch_scale = randf_range(0.95, 1.05)   # variação leve pra não enjoar
 
 	var muzzle := equipment_holder.get_muzzle()
 	var origin: Vector3 = muzzle.global_position if muzzle else player.global_position + Vector3.UP

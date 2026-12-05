@@ -30,7 +30,8 @@ func _ready():
 	update_display()
 
 func _input(event):
-	
+	if DocumentReader.blocking():
+		return
 	if inventoryActive:
 		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 
@@ -51,7 +52,10 @@ func _process(delta):
 		triangulo_branco.position.x = pos_inicial_t1.x + sin(tempo * 4.0) * 7.0
 		
 		triangulo_branco_2.position.x = pos_inicial_t2.x + sin((tempo + -1.5) * -4.0) * 7.0
-
+	
+	if DocumentReader.blocking():
+		return
+	
 	if Input.is_action_just_pressed("inventory") and (visible or _can_open_inventory()):
 		toggle_inventory()
 
@@ -83,6 +87,7 @@ func update_equipped_marker() -> void:
 			ItemResource.Type.EQUIPMENT:
 				action_hint.text = "[Enter] Desequipar" if InventoryManager.is_equipped(item) else "[Enter] Equipar"
 			_: action_hint.text = ""
+			ItemResource.Type.DOCUMENT: action_hint.text = "[Enter] Examinar"
 
 func update_life() -> void:
 	if PlayerStats.health >= 80: life_indicator.play("ok")

@@ -15,7 +15,7 @@ func _ready():
 	#Dialogic.signal_event.connect(_on_dialogic_signal)
 	#var item_inicial = load("res://Resource/revolver.tres") #("res://Resource/flashlight.tres")
 	var item_inicial = load("res://Resource/flashlight.tres") #("res://Resource/flashlight.tres")
-	#var chavededo = load("res://Resource/chavededo.tres")
+	var chavededo = load("res://Resource/chavededo.tres")
 
 	if item_inicial:
 		#add_item(item_inicial, true)

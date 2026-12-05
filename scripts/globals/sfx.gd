@@ -9,7 +9,8 @@ const SOUNDS := {
 	"caneta": preload("res://assets/audio/sfx/canetando.wav"),
 	"zumbido": preload("res://assets/audio/sfx/zumbido.mp3"),
 	"item": preload("res://assets/audio/sfx/heal1.mp3"), #sonzinho de ganahr item
-}
+	"tiro": preload("res://assets/audio/sfx/gun_shoot.wav"),
+	}
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
